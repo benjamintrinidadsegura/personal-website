@@ -6,6 +6,7 @@ import { loadSource } from "./helpers/load-source";
 import * as contract from "../lib/posthog/contract";
 import * as aggregates from "../lib/posthog/aggregates";
 import * as source from "../lib/analytics/pageview-source";
+import * as consentStore from "../lib/posthog/consent";
 import { posthogPrivacy } from "../data/i18n/posthog";
 import type { InsightsState } from "../lib/insights/read";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -74,7 +75,7 @@ test("real provider component defers SDK, deduplicates StrictMode-style reruns, 
     react: { createContext: () => ({ Provider: "provider" }), useContext: () => null, useEffect: (f: () => unknown) => effects.push(f), useCallback: (f: unknown) => f,
       useRef: (initial: unknown) => refs[index++] ?? (refs[index - 1] = { current: initial }), Suspense: "suspense" },
     "react/jsx-runtime": runtime, "next/navigation": { usePathname: () => path, useSearchParams: () => new URLSearchParams() },
-    "@/lib/posthog/contract": contract, "posthog-js": { PostHog: SDK },
+    "@/lib/posthog/contract": contract, "@/lib/posthog/consent": consentStore, "posthog-js": { PostHog: SDK },
   }, { window, document, location: { origin: "https://btshq.online", get pathname() { return path; }, search: "" },
     navigator: { doNotTrack: "0", webdriver: false, userAgent: "Local fixture" }, crypto: { randomUUID }, sessionStorage: { getItem: () => choice ? "yes" : null } });
   const render = () => { index = 0; effects.length = 0;
@@ -125,9 +126,9 @@ test("all seven disclosure locales describe new consent, provider and data minim
 });
 for (const locale of Object.keys(posthogPrivacy) as Locale[]) test(locale + ": separate named consent controls remain native keyboard-accessible buttons", () => {
   const html = renderToStaticMarkup(runtime.jsx(PostHogPrivacyChoice, { locale }));
-  assert.equal((html.match(/<fieldset/g) ?? []).length, 2);
-  assert.equal((html.match(/<legend/g) ?? []).length, 2);
-  assert.equal((html.match(/<button type="button"/g) ?? []).length, 4);
+  assert.equal((html.match(/<fieldset/g) ?? []).length, 3);
+  assert.equal((html.match(/<legend/g) ?? []).length, 3);
+  assert.equal((html.match(/<button type="button"/g) ?? []).length, 6);
   assert.ok(html.includes('role="status"')); assert.ok(html.includes('aria-labelledby="posthog-privacy-title"'));
 });
 test("server replacement gate rejects stale pageview clients but retains the real consented lifecycle endpoint", async () => {

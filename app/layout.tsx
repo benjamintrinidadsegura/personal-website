@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Suspense } from "react";
 import { headers } from "next/headers";
 import { PostHogProvider } from "@/components/analytics/posthog-provider";
+import { PostHogConsentNotice } from "@/components/analytics/posthog-consent-notice";
 import { posthogBrowserConfig } from "@/lib/posthog/config";
 import { legacyPageviewsEnabled } from "@/lib/analytics/pageview-source";
 import { isReachCountry } from "@/lib/analytics/country-reach";
@@ -90,6 +91,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
               <main id="main-content">{children}</main>
             </DiscoveryProvider>
             <Footer />
+            {posthog && <Suspense fallback={null}><PostHogConsentNotice locale={locale} /></Suspense>}
           </CanonicalSiteUrlProvider>
         </LocaleProvider>
         </PostHogProvider>

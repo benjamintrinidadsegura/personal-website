@@ -2,15 +2,18 @@
 import { Suspense, createContext, useCallback, useContext, useEffect, useRef, type ReactNode } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
 import type { PostHog } from "posthog-js";
-import { canCapture, pageProperties, pageTarget, posthogChoiceEvent, posthogConsentKeys, sdkConfig, type PageTarget, type PostHogConsent } from "@/lib/posthog/contract";
+import { canCapture, pageProperties, pageTarget, posthogChoiceEvent, sdkConfig, type PageTarget, type PostHogConsent } from "@/lib/posthog/contract";
+import { readPageConsent, savePageConsent } from "@/lib/posthog/consent";
 
 export function posthogConsent(): PostHogConsent {
-  try { return { reach: sessionStorage.getItem(posthogConsentKeys.reach) === "yes", insights: sessionStorage.getItem(posthogConsentKeys.insights) === "yes" }; }
+  try { return readPageConsent(sessionStorage); }
   catch { return { reach: false, insights: false }; }
 }
 export function setPosthogConsent(purpose: keyof PostHogConsent, allowed: boolean) {
-  try { if (allowed) sessionStorage.setItem(posthogConsentKeys[purpose], "yes"); else sessionStorage.removeItem(posthogConsentKeys[purpose]);
-    window.dispatchEvent(new Event(posthogChoiceEvent)); return true; } catch { return false; }
+  try { const saved = savePageConsent(sessionStorage, { purpose, allowed }); window.dispatchEvent(new Event(posthogChoiceEvent)); return saved; } catch { return false; }
+}
+export function setPosthogPageConsent(allowed: boolean) {
+  try { const saved = savePageConsent(sessionStorage, allowed); window.dispatchEvent(new Event(posthogChoiceEvent)); return saved; } catch { return false; }
 }
 function browserState() {
   return { origin: location.origin, path: location.pathname, search: location.search, visible: document.visibilityState === "visible",
