@@ -51,7 +51,7 @@ test("reach publishes closed, paired periods and rejects low positive difference
     "server-only": {},
     "@/lib/supabase/server": {},
     "./country-reach": countries,
-    "./first-party-config": {},
+    "./first-party-config": {}, "./pageview-source": { posthogSelected: () => false }, "@/lib/posthog/read": {},
     "./reach-periods": periods,
   });
   const now = Date.parse("2026-11-24T11:00:00Z");

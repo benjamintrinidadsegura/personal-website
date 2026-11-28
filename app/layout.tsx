@@ -1,5 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import { Suspense } from "react";
+import { headers } from "next/headers";
+import { PostHogProvider } from "@/components/analytics/posthog-provider";
+import { posthogBrowserConfig } from "@/lib/posthog/config";
+import { legacyPageviewsEnabled } from "@/lib/analytics/pageview-source";
+import { isReachCountry } from "@/lib/analytics/country-reach";
 import { LocaleProvider } from "@/components/i18n/locale-context";
 import { DiscoveryProvider } from "@/components/discovery/discovery-context";
 import { Footer } from "@/components/layout/footer";
@@ -53,6 +58,8 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
   const locale = await getLocale();
   const siteUrl = requireSiteUrl();
   const accountState = await getAccountState();
+  const posthog = posthogBrowserConfig();
+  const country = posthog ? (await headers()).get("x-vercel-ip-country") : null;
   const discoveryItems = createDiscoveryItemsWithWriting([]);
   const websiteJsonLd = {
     "@context": "https://schema.org",
@@ -69,7 +76,8 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
       <body className="min-h-full">
         <NavigationFeedback />
         {firstPartyReachEnabled() && <Suspense fallback={null}><ReachPageView /></Suspense>}
-        {insightsCollectionEnabled() && <Suspense fallback={null}><InsightsCollector targets={localizedInsightTargets()} /></Suspense>}
+        {insightsCollectionEnabled() && <Suspense fallback={null}><InsightsCollector targets={localizedInsightTargets()} lifecycleOnly={!legacyPageviewsEnabled()} /></Suspense>}
+        <PostHogProvider config={posthog} country={isReachCountry(country) ? country : null} targets={localizedInsightTargets()}>
         <LocaleProvider locale={locale}>
           <CanonicalSiteUrlProvider canonicalSiteUrl={siteUrl.origin}>
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd).replace(/</gu, "\\u003c") }} />
@@ -84,6 +92,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
             <Footer />
           </CanonicalSiteUrlProvider>
         </LocaleProvider>
+        </PostHogProvider>
       </body>
     </html>
   );

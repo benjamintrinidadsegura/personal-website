@@ -12,7 +12,7 @@ export function isReachCountry(value: unknown): value is string {
 
 export type CountryReachSnapshot = {
   version: 1;
-  source: "vercel-web-analytics" | "btshq-first-party";
+  source: "vercel-web-analytics" | "btshq-first-party" | "posthog-eu";
   metric: "pageviews";
   projectId: typeof reachProjectId;
   provenance: "owner-approved-aggregate";
@@ -40,7 +40,7 @@ export function validateCountryReach(input: unknown, now: number = Date.now()): 
   const invalid = { status: "unavailable", reason: "invalid" } as const;
   if (input === null || input === undefined) return { status: "unavailable", reason: "missing" };
   if (!record(input) || !exactKeys(input, ["version", "source", "metric", "projectId", "provenance", "publicDisplayApproved", "routeScope", "periodStart", "periodEnd", "retrievedAt", "geography", "countries"])) return invalid;
-  if (input.version !== 1 || (input.source !== "vercel-web-analytics" && input.source !== "btshq-first-party") || input.metric !== "pageviews"
+  if (input.version !== 1 || !["vercel-web-analytics", "btshq-first-party", "posthog-eu"].includes(String(input.source)) || input.metric !== "pageviews"
     || input.projectId !== reachProjectId || input.provenance !== "owner-approved-aggregate"
     || input.publicDisplayApproved !== true || input.routeScope !== "public-allowlist-v1"
     || !["complete", "partial"].includes(String(input.geography))) return invalid;
@@ -66,7 +66,7 @@ export function validateCountryReach(input: unknown, now: number = Date.now()): 
   if (!countries.length) return { status: "unavailable", reason: "suppressed" };
   return {
     status: "available", omittedLowVolume,
-    snapshot: { version: 1, source: input.source, metric: "pageviews", projectId: reachProjectId,
+    snapshot: { version: 1, source: input.source as CountryReachSnapshot["source"], metric: "pageviews", projectId: reachProjectId,
       provenance: "owner-approved-aggregate", publicDisplayApproved: true, routeScope: "public-allowlist-v1",
       periodStart: input.periodStart as string, periodEnd: input.periodEnd as string, retrievedAt: input.retrievedAt as string,
       geography: input.geography as "complete" | "partial", countries },

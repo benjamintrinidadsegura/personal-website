@@ -1,7 +1,8 @@
 import "server-only";
+import { legacyPageviewsEnabled } from "./pageview-source";
 
 export function firstPartyReachEnabled(environment = process.env) {
-  return environment.BTS_REACH_ENABLED === "true"
+  return legacyPageviewsEnabled(environment) && environment.BTS_REACH_ENABLED === "true"
     && firstPartyReachRuntime(environment);
 }
 

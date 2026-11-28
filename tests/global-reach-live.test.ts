@@ -6,7 +6,7 @@ import { locales } from "../lib/i18n/config";
 import { readFileSync } from "node:fs";
 
 test("stopping collection preserves expiry maintenance on the authorized Production runtime", () => {
-  const config = loadSource<typeof import("../lib/analytics/first-party-config")>("lib/analytics/first-party-config.ts", { "server-only": {} });
+  const config = loadSource<typeof import("../lib/analytics/first-party-config")>("lib/analytics/first-party-config.ts", { "server-only": {}, "./pageview-source": { legacyPageviewsEnabled: () => true } });
   const environment = { VERCEL: "1", VERCEL_ENV: "production", NODE_ENV: "production" as const, SITE_URL: "https://btshq.online", BTS_REACH_ENABLED: "false" };
   assert.equal(config.firstPartyReachEnabled(environment), false);
   assert.equal(config.firstPartyReachRuntime(environment), true);

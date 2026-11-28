@@ -3,6 +3,8 @@ import "server-only";
 import { getSupabaseServerClient } from "@/lib/supabase/server";
 import { minimumPublicCountryViews, reachProjectId } from "./country-reach";
 import { firstPartyReachEnabled } from "./first-party-config";
+import { posthogSelected } from "./pageview-source";
+import { readPosthogReach } from "@/lib/posthog/read";
 import { inactiveReach, prepareReachPeriod, type ReachDataset, type ReachPeriod } from "./reach-periods";
 
 const dayMs = 86400000;
@@ -73,6 +75,7 @@ export function prepareFirstPartyReach(input: unknown, now = Date.now()): ReachD
 }
 
 export async function readFirstPartyReach(): Promise<ReachDataset> {
+  if (posthogSelected()) return readPosthogReach();
   if (!firstPartyReachEnabled()) return inactiveReach();
   try {
     const client = getSupabaseServerClient({ fetch: (input, init) => fetch(input, { ...init, signal: AbortSignal.timeout(2000), cache: "no-store" }) });

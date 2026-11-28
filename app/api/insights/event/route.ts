@@ -1,4 +1,5 @@
 import { insightsCollectionEnabled } from "@/lib/insights/config";
+import { legacyPageviewsEnabled } from "@/lib/analytics/pageview-source";
 import { staticInsightsCatalog } from "@/lib/insights/catalog";
 import { isInsightEvent } from "@/lib/insights/contract";
 import { getPublishedWritingInsightTarget } from "@/lib/writing/queries";
@@ -37,6 +38,7 @@ export async function POST(request: Request) {
     || !Number.isFinite(Date.parse(event.at)) || Date.parse(event.at) > Date.now() + 60000
     || Date.now() - Date.parse(event.at) >= 86400000 || event.at.slice(0, 10) !== new Date().toISOString().slice(0, 10)) return respond(400);
   try {
+    if (!legacyPageviewsEnabled() && !["tool_start", "tool_complete"].includes(event.name)) return respond(404);
     if (event.name === "article_view") {
       // Fresh published-only evidence: no stale catalog can expose/count a draft or withdrawal.
       if (!event.contentId.startsWith("article:")) return respond(400);
