@@ -43,7 +43,9 @@ export function minimizeEvent(event: CaptureResult | null, allowed: () => boolea
     && ["article_view", "tool_view", "interview_view", "project_view", "community_view", "public_content_open"].includes(p.bts_content_event)
     ? { id: p.bts_content_id, event: p.bts_content_event } : {}) };
   return { event: "$pageview", uuid: p.bts_event_id, timestamp: event.timestamp,
-    properties: { ...pageProperties(target, { reach: p.bts_reach === true, insights: p.bts_insights === true }, p.$geoip_country_code), distinct_id: p.bts_event_id } };
+    // The SDK requires its public project token after before_send; no server read key is available here.
+    properties: { ...pageProperties(target, { reach: p.bts_reach === true, insights: p.bts_insights === true }, p.$geoip_country_code), distinct_id: p.bts_event_id,
+      ...(typeof p.token === "string" ? { token: p.token } : {}) } };
 }
 export function sdkConfig(host: string, allowed: () => boolean): Partial<PostHogConfig> {
   return { api_host: host, ui_host: "https://eu.posthog.com", persistence: "memory", disable_persistence: true,
