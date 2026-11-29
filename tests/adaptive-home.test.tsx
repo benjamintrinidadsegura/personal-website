@@ -90,7 +90,7 @@ for(const locale of locales)for(const action of ["close","thanks","escape"] as c
  "@/components/discovery/discovery-context":{useDiscovery:()=>({latestWriting:article})},
  "react/jsx-runtime":jsxRuntime,"react":{...h.hooks,useLayoutEffect:h.hooks.useEffect,useRef:(initial:unknown)=>{const ref=h.hooks.useRef(initial);if(refIndex++===0)ref.current=panel;return ref;},useSyncExternalStore:(_:unknown,snapshot:()=>boolean)=>snapshot()},"next/link":{__esModule:true,default:"a"},
  "@/components/i18n/locale-context":{useLocale:()=>locale},"@/components/quotes/quote-experience":{QuoteExperience:()=>React.createElement("span")},
- "@/data/i18n/adaptive-home":{adaptiveHomeCopy},"@/lib/home-welcome":{welcomeGate:gate},"@/lib/scroll-lock":{acquireScrollLock:()=>{locks++;return()=>{locks--;};}},"@/lib/i18n/routing":{localizeHref:(href:string,l:string)=>l==="de"?href:`/${l}${href}`},"./daily-welcome.module.css":{__esModule:true,default:{}},
+ "@/data/i18n/adaptive-home":{adaptiveHomeCopy},"@/lib/home-welcome":{welcomeGate:gate},"@/lib/posthog/consent":{hasPageDecision:()=>true},"@/lib/posthog/contract":{posthogChoiceEvent:"btshq-posthog-choice"},"@/lib/scroll-lock":{acquireScrollLock:()=>{locks++;return()=>{locks--;};}},"@/lib/i18n/routing":{localizeHref:(href:string,l:string)=>l==="de"?href:`/${l}${href}`},"./daily-welcome.module.css":{__esModule:true,default:{}},
  },{window:win,document:doc,HTMLElement:Element,Event}).DailyWelcome;
  const render=()=>{refIndex=0;return h.render(()=>Welcome({dateKey:"2026-11-13"}));};const tree=render()!;
  const links=nodes(tree).filter(node=>node.type==="a").map(node=>node.props.href);assert.equal(links.length,article?3:2);if(article)assert.equal(links[0],"/en/writing/source-canonical");

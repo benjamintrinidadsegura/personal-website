@@ -21,6 +21,7 @@ import { Writing } from "@/components/sections/writing";
 import { getPublishedWritingResult, type PublishedWritingReadResult } from "@/lib/writing/queries";
 import { getLocale } from "@/lib/i18n/server";
 import { homeViewBootstrap } from "@/lib/home-view";
+import { posthogBrowserConfig } from "@/lib/posthog/config";
 import { writingRecoveryCopy } from "@/data/i18n/writing-recovery";
 import type { Locale } from "@/lib/i18n/config";
 
@@ -44,7 +45,7 @@ export default async function Home() {
   const dateKey = new Date().toISOString().slice(0, 10);
   return (
     <>
-    <DailyWelcome dateKey={dateKey} />
+    <DailyWelcome dateKey={dateKey} analyticsChoiceRequired={Boolean(posthogBrowserConfig())} />
     <HomeViews bootstrap={<script dangerouslySetInnerHTML={{ __html: homeViewBootstrap }} />}
       discover={<><PremiumDiscover /><PremiumEditorial locale={locale} writingFeature={
         <Suspense fallback={<DiscoverWritingFeature locale={locale} />}><PublishedFeature read={writingRead} locale={locale} /></Suspense>

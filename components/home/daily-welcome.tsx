@@ -7,6 +7,8 @@ import { useLocale } from "@/components/i18n/locale-context";
 import { QuoteExperience } from "@/components/quotes/quote-experience";
 import { adaptiveHomeCopy } from "@/data/i18n/adaptive-home";
 import { welcomeGate } from "@/lib/home-welcome";
+import { hasPageDecision } from "@/lib/posthog/consent";
+import { posthogChoiceEvent } from "@/lib/posthog/contract";
 import { localizeHref } from "@/lib/i18n/routing";
 import { acquireScrollLock } from "@/lib/scroll-lock";
 import type { PublicWritingSummary } from "@/types/writing";
@@ -16,16 +18,28 @@ const eventName = "btshq:welcome-change";
 const storage = () => window.localStorage;
 const subscribe = (listener: () => void) => {
   window.addEventListener(eventName, listener); window.addEventListener("storage", listener); window.addEventListener("hashchange", listener);
-  return () => { window.removeEventListener(eventName, listener); window.removeEventListener("storage", listener); window.removeEventListener("hashchange", listener); };
+  window.addEventListener(posthogChoiceEvent, listener);
+  // Native dialogs and existing disclosure controls remain the owners of their state.
+  const observer = new MutationObserver(listener);
+  observer.observe(document.body, { subtree: true, childList: true, attributes: true,
+    attributeFilter: ["open", "aria-modal", "aria-expanded", "hidden", "data-analytics-choice-open"] });
+  return () => { window.removeEventListener(eventName, listener); window.removeEventListener("storage", listener); window.removeEventListener("hashchange", listener); window.removeEventListener(posthogChoiceEvent, listener); observer.disconnect(); };
 };
-const snapshot = () => welcomeGate.visible(storage, window.location.hash);
 const serverSnapshot = () => false;
 
 /** One compact native modal; sharing keeps its own nested native dialog. */
-export function DailyWelcome({ dateKey, article: suppliedArticle }: { dateKey: string; article?: PublicWritingSummary }) {
+export function DailyWelcome({ dateKey, article: suppliedArticle, analyticsChoiceRequired = false }: { dateKey: string; article?: PublicWritingSummary; analyticsChoiceRequired?: boolean }) {
   const { latestWriting } = useDiscovery();
   const article = suppliedArticle ?? latestWriting;
   const locale = useLocale(), copy = adaptiveHomeCopy[locale];
+  const snapshot = useCallback(() => {
+    if (!welcomeGate.visible(storage, window.location.hash)) return false;
+    // Read the existing decision before opening, even if the notice has not hydrated yet.
+    try { if (analyticsChoiceRequired && !hasPageDecision(window.sessionStorage)) return false; }
+    catch { return false; }
+    // Sharing inside this welcome is deliberately nested and keeps its existing behavior.
+    return !document.querySelector('dialog[open]:not([data-daily-welcome]):not([data-daily-welcome] dialog), [role="dialog"][aria-modal="true"]:not([data-daily-welcome] [role="dialog"]), [data-analytics-choice-open], [data-public-header] [aria-expanded="true"]');
+  }, [analyticsChoiceRequired]);
   const visible = useSyncExternalStore(subscribe, snapshot, serverSnapshot);
   const panel = useRef<HTMLDialogElement>(null);
   const previousFocus = useRef<HTMLElement | null>(null);

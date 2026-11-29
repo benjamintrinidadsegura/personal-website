@@ -27,7 +27,7 @@ export function PostHogConsentNotice({ locale }: { locale: Locale }) {
   function choose(allowed: boolean) { const saved = setPosthogPageConsent(allowed); setFailed(!saved); if (saved) setExpanded(false); }
   const control = "min-h-11 rounded-full border border-[#a8dce8]/60 px-5 py-2.5 text-sm font-bold text-[#e5f2f5] hover:bg-[#a8dce8]/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#a8dce8] disabled:cursor-not-allowed disabled:opacity-60";
   return <aside aria-label={copy.settings} className="fixed inset-x-3 bottom-3 z-[60] mx-auto max-w-3xl sm:inset-x-6 sm:bottom-5">
-    {state.startsWith("new:") || expanded ? <section aria-labelledby="analytics-choice-title" className="max-h-[80svh] overflow-y-auto rounded-2xl border border-[#a8dce8]/35 bg-[#071923] p-5 text-[#e5f2f5] shadow-xl sm:p-6">
+    {state.startsWith("new:") || expanded ? <section data-analytics-choice-open aria-labelledby="analytics-choice-title" className="max-h-[80svh] overflow-y-auto rounded-2xl border border-[#a8dce8]/35 bg-[#071923] p-5 text-[#e5f2f5] shadow-xl sm:p-6">
       <h2 id="analytics-choice-title" className="text-lg font-bold">{copy.title}</h2>
       <p className="mt-2 text-sm leading-6 text-slate-200">{copy.body}</p>
       {blocked && <p role="status" className="mt-2 text-sm text-[#e7c48c]">{copy.blocked}</p>}
