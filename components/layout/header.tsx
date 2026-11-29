@@ -5,6 +5,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { AccountMenu } from "@/components/account/account-menu";
 import { DiscoveryEngine } from "@/components/discovery/discovery-engine";
 import { LanguageSwitcher } from "@/components/i18n/language-switcher";
+import { premiumNav } from "@/data/i18n/premium";
 import { useLocale, useLocalizedHref } from "@/components/i18n/locale-context";
 import { communityCopy, connectionMapLabel } from "@/data/i18n/community";
 import { getGlobalDictionary } from "@/data/i18n/global";
@@ -29,6 +30,8 @@ export function Header({ accountState }: { accountState: AccountState }) {
   const moneyCopy = getMoneyProfileUiCopy(locale);
   const navigation: NavigationItem[] = [
     { id: "home", label: copy.nav.home, href: localizedHref("/#home") },
+    { id: "people", label: copy.nav.people, href: localizedHref("/people") },
+    { id: "writing", label: copy.nav.writing, href: localizedHref("/writing") },
     { id: "about", label: copy.nav.about, href: localizedHref("/about") },
     {
       id: "projects", label: copy.nav.projects, href: localizedHref("/#building"),
@@ -145,7 +148,7 @@ export function Header({ accountState }: { accountState: AccountState }) {
   }, [closeDropdown, openDropdown]);
 
   return (
-    <header data-scroll-lock-compensate className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-[#04111b]/88 backdrop-blur-xl">
+    <header data-public-header data-scroll-lock-compensate className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-[#04111b]/88 backdrop-blur-xl">
       <div className="mx-auto flex h-20 max-w-[110rem] items-center gap-2 px-5 sm:px-8 lg:grid lg:grid-cols-[auto_minmax(8rem,20rem)_auto_auto_auto] lg:gap-2 xl:gap-4">
         <Link href={localizedHref("/#home")} className="mr-auto flex shrink-0 items-center gap-3 text-lg font-black tracking-tight lg:mr-0" aria-label={copy.homeLabel}>
           <span className="grid h-8 w-8 place-items-center rounded-full border border-[#35d0e5]/40 text-[10px] tracking-widest text-[#35d0e5]">BTS</span>
@@ -154,8 +157,11 @@ export function Header({ accountState }: { accountState: AccountState }) {
         <DiscoveryEngine onOpen={handleDiscoveryOpen} />
         <nav ref={desktopNavigation} aria-label={copy.mainNavigation} className="hidden lg:block">
           <ul className="flex items-center gap-1">
-            {navigation.filter((item) => item.id !== "home").map((item) => (
-              <li key={item.id} className="relative">
+            {[...navigation].sort((a,b) => {
+              const order = ["home", "projects", "tools", "people", "writing", "about"];
+              return (order.includes(a.id) ? order.indexOf(a.id) : 99) - (order.includes(b.id) ? order.indexOf(b.id) : 99);
+            }).map((item) => (
+              <li key={item.id} data-nav-item={item.id} className={`relative ${["home", "people", "writing"].includes(item.id) ? "premium-nav-extra" : ""}`}>
                 {item.children ? (
                   <>
                     <button
@@ -200,12 +206,13 @@ export function Header({ accountState }: { accountState: AccountState }) {
                     </ul>
                   </>
                 ) : (
-                  <Link className="rounded-full px-2.5 py-2 text-xs font-semibold text-slate-300 transition hover:bg-white/5 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#35d0e5] xl:px-3 xl:text-sm" href={item.href} onClick={() => closeDropdown()}>{item.label}</Link>
+                  <Link className="rounded-full px-2.5 py-2 text-xs font-semibold text-slate-300 transition hover:bg-white/5 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#35d0e5] xl:px-3 xl:text-sm" href={item.href} onClick={() => closeDropdown()}>{item.id==="home"?premiumNav[locale].discover:item.label}</Link>
                 )}
               </li>
             ))}
           </ul>
         </nav>
+        <Link className="premium-header-join" href={localizedHref("/community")}>{premiumNav[locale].join}<span aria-hidden="true"> →</span></Link>
         <div className="hidden lg:block"><LanguageSwitcher /></div>
         <AccountMenu
           initialState={accountState}

@@ -7,7 +7,7 @@ interface SectionHeadingProps {
 
 export function SectionHeading({ eyebrow, title, description, accent = "cyan" }: SectionHeadingProps) {
   return (
-    <header className="grid gap-6 lg:grid-cols-[1fr_0.8fr] lg:items-end">
+    <header className="hq-section-heading grid gap-6 lg:grid-cols-[1fr_0.8fr] lg:items-end">
       <div>
         <p className={`text-xs font-black uppercase tracking-[0.34em] ${accent === "cyan" ? "text-[#35d0e5]" : "text-[#ff8c24]"}`}>
           {eyebrow}

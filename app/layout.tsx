@@ -3,6 +3,8 @@ import { Suspense } from "react";
 import { headers } from "next/headers";
 import { PostHogProvider } from "@/components/analytics/posthog-provider";
 import { PostHogConsentNotice } from "@/components/analytics/posthog-consent-notice";
+import { PublicDesignShell } from "@/components/layout/public-design-shell";
+import "@/app/premium.css";
 import { posthogBrowserConfig } from "@/lib/posthog/config";
 import { legacyPageviewsEnabled } from "@/lib/analytics/pageview-source";
 import { isReachCountry } from "@/lib/analytics/country-reach";
@@ -80,6 +82,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
         {insightsCollectionEnabled() && <Suspense fallback={null}><InsightsCollector targets={localizedInsightTargets()} lifecycleOnly={!legacyPageviewsEnabled()} /></Suspense>}
         <PostHogProvider config={posthog} country={isReachCountry(country) ? country : null} targets={localizedInsightTargets()}>
         <LocaleProvider locale={locale}>
+          <PublicDesignShell>
           <CanonicalSiteUrlProvider canonicalSiteUrl={siteUrl.origin}>
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd).replace(/</gu, "\\u003c") }} />
             <a className="skip-link" href="#main-content">
@@ -93,6 +96,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
             <Footer />
             {posthog && <Suspense fallback={null}><PostHogConsentNotice locale={locale} /></Suspense>}
           </CanonicalSiteUrlProvider>
+          </PublicDesignShell>
         </LocaleProvider>
         </PostHogProvider>
       </body>

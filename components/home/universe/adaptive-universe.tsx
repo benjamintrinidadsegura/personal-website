@@ -18,7 +18,8 @@ type Perspective = { selectionQuery: string; kind: UniverseKind | "all"; selecte
 const initial: Perspective = { selectionQuery:"", kind:"all", selectedId:"" };
 const kinds = ["Projects","Insights","Tools","People","Pages"] as const;
 const kindGroup = {project:"Projects",writing:"Insights",tool:"Tools",person:"People",world:"Pages",community:"Tools",page:"Pages"} as const;
-export function AdaptiveUniverse() {
+export function AdaptiveUniverse({headingLevel=1}:{headingLevel?:1|2}={}) {
+  const Title = headingLevel===1 ? "h1" : "h2";
   const locale=useLocale(), copy=adaptiveHomeCopy[locale], ui=getDiscoveryUiCopy(locale);
   const {items, matches:ranked, query, setQuery, writingStatus, latestWriting, beginCanvasNavigation, settleCanvasNavigation}=useDiscovery();
   const handoffId = useRef<number | null>(null);
@@ -181,7 +182,7 @@ export function AdaptiveUniverse() {
   const presentationLabel = (value:string | undefined) => value==="suggestion"?copy.suggestions:value==="related"?copy.related:copy.results;
   return <article className={styles.universe} data-adaptive-universe data-discovery={discovering} data-curation-round={round} data-focused={focusActive} aria-labelledby="universe-title"
     onKeyDown={event=>{if(focusActive && event.key==="Escape" && !event.defaultPrevented){event.preventDefault();leaveFocus();}}}>
-    <header className={styles.topline}><div><p className={styles.prototype}>BTSHQ / Discover</p><h1 id="universe-title">{copy.title}</h1><p className={styles.subtitle}>{copy.subtitle}</p></div></header>
+    <header className={styles.topline}><div><p className={styles.prototype}>BTSHQ / Discover</p><Title id="universe-title">{copy.title}</Title><p className={styles.subtitle}>{copy.subtitle}</p></div></header>
     <div className={styles.experience} data-focused={focusActive} data-world={active?.kind}>
       <div ref={space} className={styles.space} data-focus={focusActive} data-count={scene.nodes.length}
         style={{"--scene-wide":scene.height.wide+"px","--scene-compact":scene.height.compact+"px"} as CSSProperties}

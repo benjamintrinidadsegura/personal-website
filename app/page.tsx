@@ -4,7 +4,10 @@ import { Suspense } from "react";
 import { AdaptiveUniverse } from "@/components/home/universe/adaptive-universe";
 import { DailyWelcome } from "@/components/home/daily-welcome";
 import { HomeViews } from "@/components/home/home-views";
-import { DiscoverHome, DiscoverWritingFeature } from "@/components/home/discover-home";
+import { DiscoverWritingFeature } from "@/components/home/discover-home";
+import { PremiumDiscover } from "@/components/home/premium-discover";
+import { PremiumEditorial } from "@/components/home/premium-editorial";
+import { premiumCopy } from "@/data/i18n/premium";
 import { About } from "@/components/sections/about";
 import { Contact } from "@/components/sections/contact";
 import { CurrentlyBuilding } from "@/components/sections/currently-building";
@@ -43,9 +46,9 @@ export default async function Home() {
     <>
     <DailyWelcome dateKey={dateKey} />
     <HomeViews bootstrap={<script dangerouslySetInnerHTML={{ __html: homeViewBootstrap }} />}
-      discover={<><AdaptiveUniverse /><DiscoverHome locale={locale} dateKey={dateKey} writingFeature={
+      discover={<><PremiumDiscover /><PremiumEditorial locale={locale} writingFeature={
         <Suspense fallback={<DiscoverWritingFeature locale={locale} />}><PublishedFeature read={writingRead} locale={locale} /></Suspense>
-      } /><div className="mx-auto max-w-5xl px-5"><CommunityNav locale={locale} /></div></>}
+      } /><details id="premium-universe" className="premium-universe"><summary>{premiumCopy[locale].universe}<span aria-hidden="true"> ↗</span></summary><AdaptiveUniverse headingLevel={2}/></details><div className="mx-auto max-w-5xl px-5 py-10"><CommunityNav locale={locale} /></div></>}
       explore={<>
       <Hero anchorId="explore-home" />
       <HomeQuote dateKey={dateKey} />

@@ -138,6 +138,8 @@ main [id] { scroll-margin-top: 6rem; }
 @media (scripting: enabled) {
   body > footer { transition:visibility 0s 50ms; }
   body:has(#main-content > [data-navigation-loading]) > footer { visibility:hidden; transition:none; }
+  .premium-public > footer { transition:visibility 0s 50ms; }
+  body:has(#main-content > [data-navigation-loading]) .premium-public > footer { visibility:hidden; transition:none; }
 }
 
 html[data-scroll-restoring="true"] { scroll-behavior: auto !important; }

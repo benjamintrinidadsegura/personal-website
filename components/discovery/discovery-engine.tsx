@@ -242,7 +242,7 @@ export function DiscoveryEngine({ onOpen }: { onOpen?: () => void }) {
   };
 
   return (
-    <div ref={discoveryRoot} className="shrink-0 lg:w-full">
+    <div ref={discoveryRoot} data-header-search className="shrink-0 lg:w-full">
       <div className="relative hidden lg:block lg:w-full">
         <span aria-hidden="true" className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-sm text-slate-500">⌕</span>
         <input
