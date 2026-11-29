@@ -29,9 +29,17 @@ export function Header({ accountState }: { accountState: AccountState }) {
   const copy = getGlobalDictionary(locale);
   const moneyCopy = getMoneyProfileUiCopy(locale);
   const navigation: NavigationItem[] = [
-    { id: "home", label: copy.nav.home, href: localizedHref("/#home") },
+    { id: "home", label: premiumNav[locale].discover, href: localizedHref("/#home") },
     { id: "people", label: copy.nav.people, href: localizedHref("/people") },
     { id: "writing", label: copy.nav.writing, href: localizedHref("/writing") },
+    {
+      id: "community", label: communityCopy[locale].community, href: localizedHref("/community"),
+      children: [
+        { id: "connection-map", label: connectionMapLabel[locale], href: localizedHref("/world") },
+        { id: "echo-wall", label: "EchoWall", href: localizedHref("/echowall") },
+        { id: "global-reach", label: communityCopy[locale].reach, href: localizedHref("/community") },
+      ],
+    },
     { id: "about", label: copy.nav.about, href: localizedHref("/about") },
     {
       id: "projects", label: copy.nav.projects, href: localizedHref("/#building"),
@@ -67,16 +75,23 @@ export function Header({ accountState }: { accountState: AccountState }) {
     { id: "nerd-corner", label: copy.nav.nerdCorner, href: localizedHref("/about/nerd-corner") },
     { id: "feedback", label: copy.nav.feedback, href: localizedHref("/#feedback") },
   ];
+  const primaryOrder = ["home", "projects", "tools", "people", "writing", "community", "about", "nerd-corner"];
+  const orderedNavigation = [...navigation].sort((a, b) =>
+    (primaryOrder.includes(a.id) ? primaryOrder.indexOf(a.id) : 99) -
+    (primaryOrder.includes(b.id) ? primaryOrder.indexOf(b.id) : 99));
   const [open, setOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
+  const [mobileDropdown, setMobileDropdown] = useState<string | null>(null);
   const [accountOpen, setAccountOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
   const mobileMenu = useRef<HTMLElement>(null);
   const desktopNavigation = useRef<HTMLElement>(null);
   const dropdownButtons = useRef<Record<string, HTMLButtonElement | null>>({});
+  const mobileDropdownButtons = useRef<Record<string, HTMLButtonElement | null>>({});
 
   const closeMenu = () => {
     setOpen(false);
+    setMobileDropdown(null);
     window.requestAnimationFrame(() => menuButton.current?.focus());
   };
 
@@ -95,14 +110,33 @@ export function Header({ accountState }: { accountState: AccountState }) {
   }, []);
 
   useEffect(() => {
+    const closeHiddenMenus = () => {
+      if (!mobileMenu.current?.getClientRects().length) {
+        setOpen(false);
+        setMobileDropdown(null);
+      }
+      if (!desktopNavigation.current?.getClientRects().length) setOpenDropdown(null);
+    };
+    window.addEventListener("resize", closeHiddenMenus);
+    return () => window.removeEventListener("resize", closeHiddenMenus);
+  }, []);
+
+  useEffect(() => {
     if (!open) return;
     const releaseScrollLock = acquireScrollLock();
-    const getFocusable = () => mobileMenu.current?.querySelectorAll<HTMLElement>("a[href], button:not([disabled])");
-    getFocusable()?.[0]?.focus();
+    const getFocusable = () => Array.from(mobileMenu.current?.querySelectorAll<HTMLElement>("a[href], button:not([disabled]), select") ?? [])
+      .filter((element) => element.getClientRects().length > 0);
+    if (!mobileMenu.current?.contains(document.activeElement)) getFocusable()[0]?.focus();
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         event.preventDefault();
+        if (mobileDropdown) {
+          const trigger = mobileDropdownButtons.current[mobileDropdown];
+          setMobileDropdown(null);
+          trigger?.focus();
+          return;
+        }
         closeMenu();
         return;
       }
@@ -124,7 +158,7 @@ export function Header({ accountState }: { accountState: AccountState }) {
       releaseScrollLock();
       document.removeEventListener("keydown", handleKeyDown);
     };
-  }, [open]);
+  }, [open, mobileDropdown]);
 
   useEffect(() => {
     if (!openDropdown) return;
@@ -157,10 +191,7 @@ export function Header({ accountState }: { accountState: AccountState }) {
         <DiscoveryEngine onOpen={handleDiscoveryOpen} />
         <nav ref={desktopNavigation} aria-label={copy.mainNavigation} className="hidden lg:block">
           <ul className="flex items-center gap-1">
-            {[...navigation].sort((a,b) => {
-              const order = ["home", "projects", "tools", "people", "writing", "about"];
-              return (order.includes(a.id) ? order.indexOf(a.id) : 99) - (order.includes(b.id) ? order.indexOf(b.id) : 99);
-            }).map((item) => (
+            {orderedNavigation.map((item) => (
               <li key={item.id} data-nav-item={item.id} className={`relative ${["home", "people", "writing"].includes(item.id) ? "premium-nav-extra" : ""}`}>
                 {item.children ? (
                   <>
@@ -227,15 +258,21 @@ export function Header({ accountState }: { accountState: AccountState }) {
       <nav ref={mobileMenu} id="mobile-navigation" aria-label={copy.mobileNavigation} hidden={!open} className="h-[calc(100svh-5rem)] overflow-y-auto border-t border-white/10 bg-[#04111b] px-5 py-6 lg:hidden">
         <p className="mb-5 text-xs font-black uppercase tracking-[0.3em] text-[#35d0e5]">{copy.hqNavigation}</p>
         <ul className="grid gap-2">
-          {navigation.map((item, index) => (
+          {orderedNavigation.map((item, index) => (
             <li key={item.id} className="border-b border-white/10 pb-2 last:border-0">
               {item.children ? (
                 <div className="rounded-2xl bg-white/[0.025] p-2">
-                  <p className="flex min-h-11 items-center gap-4 px-3 text-lg font-bold text-white">
+                  <button type="button"
+                    ref={(node) => { mobileDropdownButtons.current[item.id] = node; }}
+                    className="flex min-h-11 w-full items-center gap-4 rounded-xl px-3 text-left text-lg font-bold text-white focus-visible:outline-2 focus-visible:outline-[#35d0e5]"
+                    aria-expanded={mobileDropdown === item.id}
+                    aria-controls={`mobile-${item.id}-menu`}
+                    onClick={() => setMobileDropdown((current) => current === item.id ? null : item.id)}>
                     <span className="font-mono text-xs text-slate-500">{String(index + 1).padStart(2, "0")}</span>
                     {item.label}
-                  </p>
-                  <ul className="ml-8 grid gap-1 border-l border-[#35d0e5]/30 pl-3">
+                    <span aria-hidden="true" className="ml-auto">{mobileDropdown === item.id ? "−" : "+"}</span>
+                  </button>
+                  <ul id={`mobile-${item.id}-menu`} hidden={mobileDropdown !== item.id} className="ml-8 grid gap-1 border-l border-[#35d0e5]/30 pl-3">
                     {item.children.map((child) => (
                       <li key={child.id}>
                         <Link className="flex min-h-11 items-center rounded-xl px-3 py-2 font-semibold text-slate-300 transition hover:bg-white/5 hover:text-white focus-visible:outline-2 focus-visible:outline-[#35d0e5]" href={child.href} onClick={closeMenu}>{child.label}</Link>
@@ -252,6 +289,7 @@ export function Header({ accountState }: { accountState: AccountState }) {
             </li>
           ))}
         </ul>
+        <Link className="premium-button mt-5" href={localizedHref("/community")} onClick={closeMenu}>{premiumNav[locale].join}<span aria-hidden="true"> →</span></Link>
         <LanguageSwitcher mobile onNavigate={closeMenu} />
         <AccountMenu initialState={accountState} mobile active={open} onNavigate={closeMenu} />
       </nav>
