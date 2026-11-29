@@ -55,25 +55,38 @@ function notice(path = "/writing", query = "", blocked = false) {
 }
 type Node = { type?: unknown; props?: { children?: unknown; onClick?: () => void; disabled?: boolean; className?: string } };
 function buttons(value: unknown): Node[] { if (Array.isArray(value)) return value.flatMap(buttons); if (!value || typeof value !== "object") return []; const n = value as Node; return [...(n.type === "button" ? [n] : []), ...buttons(n.props?.children)]; }
+test("German banner uses the exact approved concise question and choices", () => {
+  const copy = analyticsChoiceCopy.de;
+  assert.equal(copy.title, "Hilf mir, meine Seite besser zu machen.");
+  assert.equal(copy.body, "Darf ich dafür anonyme Nutzungsstatistiken erfassen?");
+  assert.deepEqual([copy.decline,copy.accept,copy.details], ["Nein","Ja","Datenschutz"]);
+});
 for (const locale of Object.keys(analyticsChoiceCopy) as Locale[]) test(locale + ": first visit has equally styled native Accept/Decline and localized details", () => {
   const n = notice(), element = n.render(locale), choices = buttons(element);
   assert.equal(choices.length, 2); assert.equal(choices[0].props?.className, choices[1].props?.className);
+  assert.equal(choices[0].props?.children, analyticsChoiceCopy[locale].decline);
+  assert.equal(choices[1].props?.children, analyticsChoiceCopy[locale].accept);
+  assert.match(choices[0].props?.className ?? "", /min-h-11 min-w-14/);
   const html = renderToStaticMarkup(element);
   assert.ok(html.includes(analyticsChoiceCopy[locale].title)); assert.ok(html.includes(analyticsChoiceCopy[locale].decline));
   assert.ok(html.includes(routing.localizeHref("/privacy#posthog-privacy", locale)));
+  assert.equal((html.match(/<p[ >]/g) ?? []).length, 1);
+  assert.ok(!html.includes('aria-modal') && !html.includes('<dialog'));
   assert.equal(consent.hasPageDecision(n.store), false);
 });
 test("Decline hides the first-visit panel; settings reopens it; Accept and withdrawal update actual storage", () => {
-  const n = notice(); buttons(n.render())[1].props!.onClick!();
+  const n = notice(); buttons(n.render())[0].props!.onClick!();
   assert.equal(consent.hasPageDecision(n.store), true); assert.deepEqual(consent.readPageConsent(n.store), { reach: false, insights: false });
   const preferences = buttons(n.render()); assert.equal(preferences.length, 1); preferences[0].props!.onClick!();
-  assert.equal(buttons(n.render()).length, 2); buttons(n.render())[0].props!.onClick!();
+  assert.equal(buttons(n.render()).length, 2); buttons(n.render())[1].props!.onClick!();
   assert.deepEqual(consent.readPageConsent(n.store), { reach: true, insights: true });
-  buttons(n.render())[0].props!.onClick!(); buttons(n.render())[1].props!.onClick!();
+  buttons(n.render())[0].props!.onClick!(); buttons(n.render())[0].props!.onClick!();
   assert.deepEqual(consent.readPageConsent(n.store), { reach: false, insights: false }); assert.equal(n.store.getItem(insightsOptInKey), null);
 });
 test("DNT/GPC disables Accept; private/query routes have no analytics-choice overlay", () => {
-  assert.equal(buttons(notice("/writing", "", true).render())[0].props?.disabled, true);
+  const blocked = buttons(notice("/writing", "", true).render());
+  assert.equal(blocked[1].props?.disabled, true);
+  assert.notEqual(blocked[0].props?.disabled, true);
   for (const path of ["/admin/insights", "/account", "/api/private", "/en/life-alignment/session/private"]) assert.equal(notice(path).render(), null);
   assert.equal(notice("/writing", "token=private").render(), null);
 });
