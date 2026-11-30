@@ -100,18 +100,19 @@ const legacy: InsightsState = { status: "available", asOf: new Date(now).toISOSt
   metrics: [{ name: "tool_start", contentId: "tool:" + "a".repeat(32), count: 2 }, { name: "article_view", contentId: "article:legacy", count: 99 }], daily: [] };
 test("provider content replaces old pageviews, preserves lifecycle and never creates history", () => {
   const rows = [["article_view", "article:11111111-1111-4111-8111-111111111111", 3, "2026-12-30T09:00:00Z", "2026-12-30T10:00:00Z"]];
-  const result = aggregates.mergePosthogInsights(legacy, rows, [["2026-12-30", 3]], "7d", now);
+  const audience = { summary: [[3, "2026-12-30T09:00:00Z", "2026-12-30T10:00:00Z"]], pages: [["/writing", 3]], monthly: [["2026-12-01", 3]], countries: [] };
+  const result = aggregates.mergePosthogInsights(legacy, rows, [["2026-12-30", 3]], "7d", now, audience);
   assert.equal(result.status, "available"); if (result.status !== "available") return;
   assert.equal(result.metrics.reduce((s, m) => s + m.count, 0), 5); assert.equal(result.metrics.find((m) => m.name === "tool_start")?.count, 2);
   assert.equal(result.daily[0].count, 3);
   assert.equal(result.startedAt, "2026-12-30T09:00:00.000Z");
-  assert.equal(aggregates.mergePosthogInsights({ status: "unavailable" }, rows, [], "all", now).status, "unavailable");
-  assert.equal(aggregates.mergePosthogInsights(legacy, [...rows, ...rows], [], "7d", now).status, "unavailable");
+  assert.equal(aggregates.mergePosthogInsights({ status: "unavailable" }, rows, [], "all", now, audience).status, "unavailable");
+  assert.equal(aggregates.mergePosthogInsights(legacy, [...rows, ...rows], [], "7d", now, audience).status, "unavailable");
 });
 test("aggregate reader is server-authenticated, rejects incomplete/failed API results, never redirects credentials", async () => {
   const reader = loadSource<typeof import("../lib/posthog/read")>("lib/posthog/read.ts", {
     "server-only": {}, "next/cache": { unstable_cache: (f: unknown) => f }, "./config": { posthogProjectId: 372870, posthogEnabled: () => true },
-    "./aggregates": aggregates,
+    "./aggregates": aggregates, "@/lib/insights/catalog": { localizedInsightTargets: () => [] },
   });
   let requests = 0;
   await assert.rejects(reader.queryPosthog("SELECT 1", undefined, async () => { requests++; return new Response(); })); assert.equal(requests, 0);

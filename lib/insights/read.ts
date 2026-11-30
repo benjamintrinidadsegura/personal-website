@@ -2,7 +2,10 @@ import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { insightEvents, type InsightEvent, type InsightPeriod } from "./contract";
 
+export type PosthogPageviews = { total: number; pages: { path: string; count: number }[];
+  monthly: { month: string; count: number }[]; countries: { code: string; count: number }[] };
 export type InsightsData = { status: "available"; startedAt: string | null; lastEventAt: string | null; maintainedAt: string | null;
+  pageviews?: PosthogPageviews;
   asOf: string; periodStart: string; periodEnd: string; metrics: { name: InsightEvent; contentId: string; count: number }[]; daily: { day: string; count: number }[] };
 export type InsightsState = InsightsData | { status: "disabled" | "unavailable" };
 const timestamp = (value: unknown): value is string => typeof value === "string" && Number.isFinite(Date.parse(value));

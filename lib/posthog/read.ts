@@ -5,6 +5,7 @@ import { insightsQueries, mergePosthogInsights, parsePosthogReach, reachQueries 
 import type { InsightsState } from "@/lib/insights/read";
 import type { InsightPeriod } from "@/lib/insights/contract";
 import type { ReachDataset } from "@/lib/analytics/reach-periods";
+import { localizedInsightTargets } from "@/lib/insights/catalog";
 
 /** Supported embedded-analytics API; aggregate rows only. No raw events, exports or database writes. */
 export async function queryPosthog(query: string, key = process.env.POSTHOG_QUERY_KEY, request: typeof fetch = fetch): Promise<unknown[][]> {
@@ -32,13 +33,16 @@ export async function readPosthogReach(): Promise<ReachDataset> {
   try { return await readReach(); } catch { return { since: unavailable, recent: unavailable }; }
 }
 const readMetrics = unstable_cache(async (period: InsightPeriod) => {
-  const now = Date.now(), q = insightsQueries(period, now);
-  const [metrics, daily] = await Promise.all([queryPosthog(q.metrics), queryPosthog(q.daily)]);
-  return { now, metrics, daily };
-}, ["btshq-posthog-insights-v1"], { revalidate: 300 });
+  const now = Date.now(), targets = localizedInsightTargets(), q = insightsQueries(period, now, targets);
+  const [metrics, daily, summary, pages, monthly, countries] = await Promise.all([
+    queryPosthog(q.metrics), queryPosthog(q.daily), queryPosthog(q.summary),
+    queryPosthog(q.pages), queryPosthog(q.monthly), queryPosthog(q.countries),
+  ]);
+  return { now, targets, metrics, daily, audience: { summary, pages, monthly, countries } };
+}, ["btshq-posthog-insights-v2"], { revalidate: 300 });
 /** Called only after requireAdminPage(true) AND the current admin/AAL2 database RPC succeeds. */
 export async function readPosthogInsights(legacy: InsightsState, period: InsightPeriod): Promise<InsightsState> {
   if (legacy.status !== "available" || !posthogEnabled() || !process.env.POSTHOG_QUERY_KEY) return { status: "unavailable" };
-  try { const r = await readMetrics(period); return mergePosthogInsights(legacy, r.metrics, r.daily, period, r.now); }
+  try { const r = await readMetrics(period); return mergePosthogInsights(legacy, r.metrics, r.daily, period, r.now, r.audience, r.targets); }
   catch { return { status: "unavailable" }; }
 }
