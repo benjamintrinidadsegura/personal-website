@@ -47,7 +47,7 @@ function notice(path = "/writing", query = "", blocked = false) {
       useState: (value: unknown) => { const slot = index++; if (states[slot] === undefined) states[slot] = value; return [states[slot], (v: unknown) => { states[slot] = v; }]; } },
     "react/jsx-runtime": runtime, "next/link": ({ children, ...props }: React.ComponentProps<"a">) => runtime.jsx("a", { ...props, children }),
     "next/navigation": { usePathname: () => path, useSearchParams: () => new URLSearchParams(query) },
-    "@/lib/i18n/routing": routing, "@/lib/cloudflare-web-analytics": routes, "@/data/i18n/analytics-choice": { analyticsChoiceCopy },
+    "@/lib/home-welcome": {}, "@/lib/i18n/routing": routing, "@/lib/cloudflare-web-analytics": routes, "@/data/i18n/analytics-choice": { analyticsChoiceCopy },
     "@/lib/posthog/contract": contract, "@/lib/posthog/consent": consent,
     "./posthog-provider": { setPosthogPageConsent: (v: boolean) => consent.savePageConsent(store, v) },
   });

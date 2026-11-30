@@ -3,7 +3,8 @@ import Link from "next/link";
 import { useState, useSyncExternalStore } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
 import type { Locale } from "@/lib/i18n/config";
-import { localizeHref } from "@/lib/i18n/routing";
+import { welcomeGate } from "@/lib/home-welcome";
+import { localizeHref, stripLocalePrefix } from "@/lib/i18n/routing";
 import { isPublicAnalyticsPath } from "@/lib/cloudflare-web-analytics";
 import { analyticsChoiceCopy } from "@/data/i18n/analytics-choice";
 import { posthogChoiceEvent } from "@/lib/posthog/contract";
@@ -12,9 +13,14 @@ import { setPosthogPageConsent } from "./posthog-provider";
 
 function subscribe(listener: () => void) {
   window.addEventListener(posthogChoiceEvent, listener); document.addEventListener("visibilitychange", listener);
-  return () => { window.removeEventListener(posthogChoiceEvent, listener); document.removeEventListener("visibilitychange", listener); };
+  window.addEventListener("btshq:welcome-change", listener); window.addEventListener("hashchange", listener);
+  const observer = new MutationObserver(listener);
+  observer.observe(document.body, { subtree:true, childList:true, attributes:true, attributeFilter:["open"] });
+  return () => { observer.disconnect(); window.removeEventListener("btshq:welcome-change", listener); window.removeEventListener("hashchange", listener); window.removeEventListener(posthogChoiceEvent, listener); document.removeEventListener("visibilitychange", listener); };
 }
 function snapshot() {
+  // Reserve homepage entry for the daily welcome before either component hydrates.
+  if (document.querySelector("[data-daily-welcome][open]") || stripLocalePrefix(window.location.pathname) === "/" && welcomeGate.visible(() => window.localStorage, window.location.hash)) return "deferred";
   const blocked = navigator.doNotTrack === "1" || (navigator as Navigator & { globalPrivacyControl?: boolean }).globalPrivacyControl;
   try { return `${hasPageDecision(sessionStorage) ? "chosen" : "new"}:${blocked ? "blocked" : "allowed"}`; } catch { return "new:blocked"; }
 }
@@ -22,7 +28,7 @@ export function PostHogConsentNotice({ locale }: { locale: Locale }) {
   const state = useSyncExternalStore(subscribe, snapshot, () => "server");
   const [expanded, setExpanded] = useState(false), [failed, setFailed] = useState(false);
   const path = usePathname(), query = useSearchParams().toString(), copy = analyticsChoiceCopy[locale];
-  if (state === "server" || query || !isPublicAnalyticsPath(path)) return null;
+  if (state === "server" || state === "deferred" || query || !isPublicAnalyticsPath(path)) return null;
   const blocked = state.endsWith(":blocked");
   function choose(allowed: boolean) { const saved = setPosthogPageConsent(allowed); setFailed(!saved); if (saved) setExpanded(false); }
   const control = "min-h-11 min-w-14 rounded-full border border-[#b7f4df]/60 px-4 py-2 text-sm font-bold text-[#e5f2f5] hover:bg-[#b7f4df]/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#b7f4df] disabled:cursor-not-allowed disabled:opacity-60";

@@ -1,0 +1,88 @@
+/* Extend the approved palette through the actual editorial chapters and page families. */
+.premium-public .experience-paper{background:#f7f8f5;color:#123a46;border:1px solid #d3dedb;border-radius:1.5rem;padding:clamp(1.5rem,4vw,4.5rem);margin-block:2.5rem}
+.premium-public .experience-paper :is(h2,h3,h4,p,li,blockquote,span,small){color:#24434c}
+.premium-public .experience-paper :is(h2,h3,h4,strong){color:#041923}
+.premium-public .experience-paper :is(a,button){color:#174f5c;border-color:#547c80}
+.premium-public .experience-paper :is(a,button):focus-visible{outline-color:#7b4125}
+.premium-public .experience-paper :is(li,article,aside){border-color:#c5d5d1;background:transparent}
+.premium-public .experience-paper :is(div,article,li,aside):not([data-artwork]):not([data-artwork] *){background-color:transparent;background-image:none}
+.premium-public .experience-paper [data-artwork] :is(span,div){color:#b7f4df}
+.premium-public .experience-paper :is(p,li){line-height:1.8}
+.premium-public .experience-paper h2{hyphens:auto}
+.premium-public main>article{animation-name:public-page-enter}
+@keyframes public-page-enter{from{transform:translateY(6px)}to{transform:translateY(0)}}
+.premium-public :is(.about-experience,.nerd-experience,.brain-experience,.people-experience,.profile-experience,.project-experience,.alignment-experience,.fyns-experience)>div>header{min-height:0;padding-block:clamp(3rem,7vw,6.5rem)}
+.premium-public :is(.about-experience,.nerd-experience,.profile-experience,.people-experience) h1{font-size:clamp(2.8rem,6.5vw,6.7rem);line-height:1.02;letter-spacing:-.055em;overflow-wrap:anywhere}
+.premium-public :is(.about-experience,.nerd-experience,.brain-experience) h2{font-size:clamp(1.9rem,3.5vw,3.8rem);line-height:1.12}
+.premium-public :is(.about-experience,.nerd-experience,.brain-experience,.profile-experience)>div>section:not(.experience-paper){padding-block:clamp(2.5rem,6vw,5rem)}
+/* Human Context: a clear narrative, paper principles and individual project evidence. */
+.premium-public .about-experience>div>header>div:last-child{border-color:#f2a477}
+.premium-public .about-experience>div>header h1 span{color:#b7f4df}
+.premium-public .about-experience [aria-labelledby=red-thread-title]>ol{border:0;display:grid;gap:1rem}
+.premium-public .about-experience [aria-labelledby=red-thread-title]>ol>li{padding:1.5rem;border:1px solid #355762;border-radius:1.2rem;background:#102e39}
+.premium-public .about-experience [aria-labelledby=work-title]>ol{display:grid;gap:1rem;border:0}
+.premium-public .about-experience [aria-labelledby=work-title]>ol>li{padding:clamp(1.3rem,3vw,2.5rem);border:1px solid #41636b;border-radius:1.4rem;background:#0b2530}
+.premium-public .about-experience [aria-labelledby=brain-manual-entry-title]>div,.premium-public .about-experience [aria-labelledby=nerd-corner-entry-title]{border-radius:1.4rem;background:#123a46;padding:clamp(1.5rem,4vw,3rem);border:1px solid #55767c}
+.premium-public .about-experience [aria-labelledby=sources-title] section{border-top:1px solid #42646d;padding-top:2rem}
+.premium-public .about-experience [aria-labelledby=sources-title] h3{color:#f2a477}
+/* Nerd Corner: a collection shelf, not a dashboard of equal blue boxes. */
+.premium-public .nerd-experience>div>header{border-bottom:1px solid #f2a47788;align-items:center}
+.premium-public .nerd-experience>div>header>div:last-child{border-color:#f2a477}
+.premium-public .nerd-experience [aria-labelledby=currently-into-title] ol{border:0;gap:1rem;align-items:stretch}
+.premium-public .nerd-experience [aria-labelledby=currently-into-title] ol>li{min-height:0;border:1px solid #c2d2cf;border-radius:1rem;background:#fff;padding:1.3rem}
+.premium-public .nerd-experience [aria-labelledby=currently-into-title] h3{max-width:none;font-size:clamp(1.3rem,2vw,1.8rem);line-height:1.15}
+.premium-public .nerd-experience [data-artwork]{border-radius:.8rem;border-color:#67838a;box-shadow:0 12px 25px #020f1a33}
+.premium-public .nerd-experience [aria-labelledby=favorite-movies-title] article{padding:.6rem .6rem 1.2rem;background:#12323c;border:1px solid #365e68;border-radius:1rem}
+.premium-public .nerd-experience [aria-labelledby=favorite-movies-title] h4{padding-inline:.3rem;line-height:1.25}
+.premium-public .nerd-experience [aria-labelledby=reading-title] article{border-radius:1rem}
+.premium-public .nerd-experience [aria-labelledby=music-title]{border-top:2px solid #f2a477}
+.premium-public .nerd-experience [aria-labelledby=playing-title] ol>li:nth-child(3n+2){background:#123a46}
+.premium-public :is(.about-experience,.nerd-experience) :is([class*=text-slate-400],[class*=text-slate-500],[class*=text-slate-600]):not(.experience-paper *){color:#b0c3c8}
+.premium-public .nerd-experience [aria-labelledby=streamory-title]{padding:2rem;background:#123a46;border-radius:1.4rem;margin-top:2rem}
+/* People: warm portrait-led stories; the conversation gets a quiet paper introduction. */
+.premium-public .people-experience [aria-labelledby=people-title]>ol{border:0;display:grid;gap:1.3rem}
+.premium-public .people-experience [aria-labelledby=people-title]>ol>li{border:1px solid #4b6468;border-radius:1.4rem;background:#172e32;overflow:hidden}
+.premium-public .people-experience [aria-labelledby=people-title]>ol>li>a{padding:clamp(1.3rem,3vw,2.5rem)}
+.premium-public .profile-experience>div>header{border-bottom:2px solid #f2a47788}
+.premium-public .profile-experience [aria-labelledby=video-title]>div{border-radius:1.4rem;overflow:hidden}
+.premium-public .profile-experience [aria-labelledby=deep-dive-title] section{border-left:2px solid #f2a47766;padding-left:clamp(1rem,3vw,2.5rem)}
+.premium-public .profile-experience [aria-labelledby=takeaways-title] li{border-color:#526e73;border-radius:1rem;background:#123a46;padding:1.5rem}
+.premium-public .brain-experience>div>header{border-bottom-color:#f2a477}
+.premium-public .brain-experience [id^=chapter-]{padding-block:3rem;border-top:1px solid #456872}
+.premium-public .brain-experience [id^=pattern-]{border-radius:1.2rem;border:1px solid #35545e;padding:clamp(1.2rem,3vw,2.5rem);background:#0d2a35;margin-block:1.3rem}
+/* Projects: spatial case studies, with a paper vision and tangible service cards. */
+.premium-public .project-experience>div>header{padding:clamp(1.5rem,5vw,4rem);border:1px solid #426976;border-radius:1.6rem;background:#123a46}
+.premium-public .project-experience h1{font-size:clamp(2.7rem,7vw,7rem);line-height:1.03}
+.premium-public .project-experience section:not(.experience-paper) :is(article,[class*=rounded]){border-radius:1.2rem;border-color:#436670}
+/* Tools stay functional: editorial entry, precise controls, contained results. */
+.premium-public[data-public-surface=tools] main{background:#071f2b}
+.premium-public[data-public-surface=tools] main :is(article,section){min-width:0}
+.premium-public[data-public-surface=tools] main>article>div>header{min-height:0;padding-block:clamp(2.8rem,6vw,5.5rem);border-bottom-color:#537780}
+.premium-public[data-public-surface=tools] main h1{line-height:1.08;overflow-wrap:anywhere}
+.premium-public[data-public-surface=tools] main :is(button,a)[class*=rounded]{border-radius:1rem}
+.premium-public[data-public-surface=tools] main :is(input,textarea,select){background:#09242f;color:#f7f8f5}
+.premium-public .alignment-experience [aria-labelledby=life-active-title] li>a,.premium-public .fyns-experience [aria-labelledby=fyns-paths-title] li>a{background:#102f3c;border-color:#52747b;box-shadow:0 14px 32px #020e1620;min-height:24rem}
+.premium-public[data-public-surface=tools] main [role=progressbar]{border-radius:1rem}
+/* Community: clear map stage, grounded feed cards, a distinct contribution panel. */
+.premium-public[data-public-page="/community"] .community-page>div>header,.premium-public[data-public-page="/echowall"] .community-page>div>header{padding-block:1.6rem 2.5rem;border-bottom:1px solid #52747b;margin-bottom:1.5rem}
+.premium-public .community-heading{line-height:1.1;letter-spacing:-.05em}
+.premium-public #leave-an-echo{border-top:3px solid #f2a477;background:#112c37}
+.premium-public #public-wall .echo-card{border-radius:1.2rem;border-color:#4c6a71}
+.premium-public[data-public-page="/world"] [aria-labelledby=map-title]{padding-top:2rem}
+.premium-public[data-public-page="/world"] .world-map-filter-bar{border-top:2px solid #f2a477}
+.premium-public[data-public-page="/world"] [aria-labelledby=progress-title]{background:#123a46;border-radius:1.4rem;padding:clamp(1.5rem,4vw,3rem)}
+.premium-public[data-public-page="/world"] [aria-labelledby=map-list-title] :is(details,article){border-radius:1rem}
+/* Home's secondary chapters and public information retain their own roles. */
+.premium-public :is(#contact,#feedback){border-top:1px solid #5a7b7c;background:#0c2933}
+.premium-public #contact :is(article,a[class*=border]){background:#123a46;border-color:#587a80;border-radius:1rem}
+.premium-public[data-public-page="/newsletter"] main>article>div{max-width:72rem}
+.premium-public[data-public-page="/newsletter"] main header{border-bottom:2px solid #f2a477;padding-bottom:2rem}
+.premium-public[data-public-page="/newsletter"] main form{padding:clamp(1.2rem,4vw,3rem);border:1px solid #54777c;border-radius:1.4rem;background:#123a46}
+.premium-public:is([data-public-page="/privacy"],[data-public-page="/impressum"]) main>article{background:#f7f8f5;color:#123a46}
+.premium-public:is([data-public-page="/privacy"],[data-public-page="/impressum"]) main :is(h1,h2,h3,h4,p,li,dd,dt,span,summary){color:#24434c}
+.premium-public:is([data-public-page="/privacy"],[data-public-page="/impressum"]) main :is(a,button){color:#174f5c;border-color:#56777c}
+.premium-public:is([data-public-page="/privacy"],[data-public-page="/impressum"]) main section{border-color:#ccd9d5}
+.premium-public:is([data-public-page="/privacy"],[data-public-page="/impressum"]) main :is(a,button):focus-visible{outline-color:#7b4125}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.premium-public :is(.nerd-experience [aria-labelledby=favorite-movies-title] article,.people-experience [aria-labelledby=people-title]>ol>li){transition:transform .2s ease,border-color .2s ease}.premium-public :is(.nerd-experience [aria-labelledby=favorite-movies-title] article,.people-experience [aria-labelledby=people-title]>ol>li):hover{transform:translateY(-3px);border-color:#f2a477}}
+@media(max-width:600px){.premium-public .experience-paper{border-radius:1rem;padding:1.4rem;margin-block:1.5rem}.premium-public :is(.about-experience,.nerd-experience,.brain-experience,.people-experience,.profile-experience)>div>header{gap:2rem;padding-block:2.5rem}.premium-public :is(.about-experience,.nerd-experience,.profile-experience,.people-experience) h1{font-size:clamp(2.4rem,10vw,3.8rem)}.premium-public .nerd-experience [aria-labelledby=currently-into-title] ol{grid-template-columns:1fr}.premium-public .alignment-experience [aria-labelledby=life-active-title] li>a,.premium-public .fyns-experience [aria-labelledby=fyns-paths-title] li>a{min-height:0}}
+@media(prefers-reduced-motion:reduce){.premium-public :is(.nerd-experience article,.people-experience li){transition:none!important;transform:none!important}}

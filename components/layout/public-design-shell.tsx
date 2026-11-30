@@ -8,5 +8,5 @@ export function PublicDesignShell({children}:{children:ReactNode}) {
  const path=stripLocalePrefix(usePathname());
  const privateSurface=/^\/(?:admin|account|auth|api)(?:\/|$)/.test(path)||/^\/life-alignment\/(?:invite|session|sessions|partner\/shared-device)(?:\/|$)/.test(path);
  const surface=path.startsWith("/writing")?"writing":path.startsWith("/people")?"people":path.startsWith("/projects")?"projects":/^\/(?:tools|life-alignment|find-your-next-step)(?:\/|$)/.test(path)?"tools":"general";
- return <div className={privateSurface?undefined:"premium-public"} data-public-surface={privateSurface?undefined:surface}>{children}</div>;
+ return <div className={privateSurface?undefined:"premium-public"} data-public-surface={privateSurface?undefined:surface} data-public-page={privateSurface?undefined:path}>{children}</div>;
 }

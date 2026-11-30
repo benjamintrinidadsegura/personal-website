@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { verifiedVideoMetadata } from "@/data/video-metadata";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -62,9 +63,8 @@ export default async function SpotlightPage({ params }: SpotlightPageProps) {
         "@id": absoluteSiteUrl(`/people/${spotlight.slug}#video`, siteUrl),
         name: spotlight.video.title,
         description: sourceSpotlight?.teaser ?? spotlight.teaser,
-        uploadDate: spotlight.publishedAt,
+        ...verifiedVideoMetadata[spotlight.video.youtubeId],
         embedUrl: `https://www.youtube-nocookie.com/embed/${spotlight.video.youtubeId}`,
-        contentUrl: spotlight.video.url,
         inLanguage: spotlight.language,
       },
       {
@@ -80,7 +80,7 @@ export default async function SpotlightPage({ params }: SpotlightPageProps) {
   };
 
   return (
-    <article className="relative overflow-hidden px-5 pb-24 pt-28 sm:px-8 sm:pt-36">
+    <article className="profile-experience relative overflow-hidden px-5 pb-24 pt-28 sm:px-8 sm:pt-36">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</gu, "\\u003c") }} />
       <div aria-hidden="true" className="absolute inset-x-0 top-0 h-[68rem] bg-[radial-gradient(circle_at_76%_14%,rgba(53,208,229,0.16),transparent_31rem),radial-gradient(circle_at_12%_42%,rgba(255,122,0,0.08),transparent_24rem)]" />
       <div className="relative mx-auto max-w-[90rem]">
@@ -107,7 +107,7 @@ export default async function SpotlightPage({ params }: SpotlightPageProps) {
 
         {spotlight.cover && <figure className="border-b border-white/15 py-16 sm:py-24"><div className="overflow-hidden border border-white/10 bg-[#031426]"><Image src={spotlight.cover.src} alt={spotlight.cover.alt} width={1280} height={720} priority sizes="(max-width: 1440px) 100vw, 1440px" className="h-auto w-full" /></div></figure>}
 
-        <section aria-labelledby="conversation-title" className="grid min-w-0 grid-cols-1 gap-10 border-b border-white/15 py-20 lg:grid-cols-[0.35fr_1fr]">
+        <section aria-labelledby="conversation-title" className="experience-paper grid min-w-0 grid-cols-1 gap-10 border-b border-white/15 py-20 lg:grid-cols-[0.35fr_1fr]">
           <p className="font-mono text-xs uppercase tracking-[0.22em] text-[#35d0e5]">{copy.why}</p>
           <div><h2 id="conversation-title" className="[overflow-wrap:anywhere] text-4xl font-black leading-tight text-white sm:text-6xl">{spotlight.shortIntroduction}</h2><div className="mt-9 max-w-[72ch] space-y-6 text-lg leading-8 text-slate-300">{spotlight.editorialIntroduction.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div></div>
         </section>

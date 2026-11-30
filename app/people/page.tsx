@@ -16,7 +16,7 @@ export default async function PeoplePage() {
   const copy = getPeopleCopy(locale);
   const publishedSpotlights = getLocalizedPublishedSpotlights(locale);
   return (
-    <article className="relative overflow-hidden px-5 pb-24 pt-28 sm:px-8 sm:pt-36">
+    <article className="people-experience relative overflow-hidden px-5 pb-24 pt-28 sm:px-8 sm:pt-36">
       <div aria-hidden="true" className="absolute inset-x-0 top-0 h-[52rem] bg-[radial-gradient(circle_at_76%_16%,rgba(53,208,229,0.16),transparent_29rem),radial-gradient(circle_at_18%_38%,rgba(255,122,0,0.08),transparent_22rem)]" />
       <div className="relative mx-auto max-w-[90rem]">
         <nav aria-label={copy.breadcrumbAria} className="font-mono text-xs text-slate-400">

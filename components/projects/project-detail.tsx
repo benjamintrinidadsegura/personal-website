@@ -16,7 +16,7 @@ export function ProjectDetail({ project, locale }: { project: Project; locale: L
   ];
 
   return (
-    <article style={{ "--project-accent": project.accent } as CSSProperties} className={`pattern-${project.pattern} relative min-h-screen overflow-hidden px-5 pb-24 pt-32 sm:px-8 sm:pt-40`}>
+    <article style={{ "--project-accent": project.accent } as CSSProperties} className={`project-experience pattern-${project.pattern} relative min-h-screen overflow-hidden px-5 pb-24 pt-32 sm:px-8 sm:pt-40`}>
       <div className="project-page-glow absolute inset-0" aria-hidden="true" />
       <div className="relative mx-auto max-w-6xl">
         <Link href={localizeHref("/#building", locale)} className="inline-flex items-center gap-2 rounded-full border border-white/15 px-4 py-2 text-sm font-bold text-slate-300 transition hover:border-[var(--project-accent)] hover:text-white">{copy.back}</Link>
@@ -33,7 +33,7 @@ export function ProjectDetail({ project, locale }: { project: Project; locale: L
           {project.externalUrl ? <div className="mt-9"><a href={project.externalUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center gap-3 rounded-full border border-[var(--project-accent)]/55 bg-[var(--project-accent)]/[0.07] px-6 py-3 font-black text-white transition hover:-translate-y-0.5 hover:border-[var(--project-accent)] focus-visible:outline-[var(--project-accent)]"><span>{project.externalLabel}</span><span className="font-mono text-xs uppercase tracking-[0.14em] text-[var(--project-accent)]">{copy.externalWebsite}</span></a></div> : null}
         </header>
 
-        <section aria-labelledby="vision-title" className="grid gap-7 border-b border-white/15 py-14 lg:grid-cols-[0.4fr_1fr] sm:py-20">
+        <section aria-labelledby="vision-title" className="experience-paper grid gap-7 border-b border-white/15 py-14 lg:grid-cols-[0.4fr_1fr] sm:py-20">
           <p className="font-mono text-xs uppercase tracking-[0.24em] text-[var(--project-accent)]">{copy.visionEyebrow}</p>
           <div><h2 id="vision-title" className="text-3xl font-black text-white sm:text-5xl">{copy.visionTitle}</h2><p className="mt-6 max-w-3xl text-xl leading-9 text-slate-300">{project.vision}</p></div>
         </section>

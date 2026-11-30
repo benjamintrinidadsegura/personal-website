@@ -5,6 +5,7 @@ import { PostHogProvider } from "@/components/analytics/posthog-provider";
 import { PostHogConsentNotice } from "@/components/analytics/posthog-consent-notice";
 import { PublicDesignShell } from "@/components/layout/public-design-shell";
 import "@/app/premium.css";
+import "@/app/public-experience.css";
 import { posthogBrowserConfig } from "@/lib/posthog/config";
 import { legacyPageviewsEnabled } from "@/lib/analytics/pageview-source";
 import { isReachCountry } from "@/lib/analytics/country-reach";

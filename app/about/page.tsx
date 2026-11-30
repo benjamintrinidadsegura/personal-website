@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { verifiedVideoMetadata } from "@/data/video-metadata";
 import Link from "next/link";
 import { PrivacyVideo } from "@/components/spotlight/privacy-video";
 import { getAboutContent, getAboutPageCopy } from "@/data/i18n/about";
@@ -124,7 +125,7 @@ export default async function AboutPage() {
         description: positioning.explanation, sameAs: personProfiles.map(({ url }) => url),
         knowsAbout: [...positioning.fields], subjectOf: ownerStories.map((story) => ({
           "@type": "VideoObject", name: story.video.title, url: story.video.url,
-          uploadDate: story.publishedAt, inLanguage: story.sourceLanguage,
+          ...verifiedVideoMetadata[story.video.youtubeId], description: story.description, inLanguage: story.sourceLanguage,
         })),
       },
       { "@type": "Brand", "@id": brandEntityId, name: "GOATRECRUTAINER", url: goatProject?.externalUrl, sameAs: goatProfiles.map(({ url }) => url) },
@@ -138,7 +139,7 @@ export default async function AboutPage() {
     ],
   };
   return (
-    <article className="section-lines relative overflow-hidden px-5 pb-24 pt-28 sm:px-8 sm:pt-36">
+    <article className="about-experience section-lines relative overflow-hidden px-5 pb-24 pt-28 sm:px-8 sm:pt-36">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(profileJsonLd).replace(/</gu, "\\u003c") }}
@@ -197,7 +198,7 @@ export default async function AboutPage() {
           </ol>
         </section>
 
-        <section aria-labelledby="thinking-title" className="border-b border-white/15 py-20 sm:py-28">
+        <section aria-labelledby="thinking-title" className="experience-paper border-b border-white/15 py-20 sm:py-28">
           <div className="grid min-w-0 grid-cols-1 gap-12 lg:grid-cols-[0.42fr_1fr]">
             <div className="min-w-0">
               <p className="font-mono text-xs font-black uppercase tracking-[0.22em] text-[#35d0e5]">{copy.thinking}</p>
@@ -251,7 +252,7 @@ export default async function AboutPage() {
           </div>
         </section>
 
-        <section aria-labelledby="journey-title" className="border-b border-white/15 py-20 sm:py-28">
+        <section aria-labelledby="journey-title" className="experience-paper border-b border-white/15 py-20 sm:py-28">
           <div className="grid min-w-0 grid-cols-1 gap-14 lg:grid-cols-[0.52fr_1fr] lg:gap-20">
             <div>
               <p className="font-mono text-xs font-black uppercase tracking-[0.22em] text-[#ff9a3d]">{copy.journey}</p>

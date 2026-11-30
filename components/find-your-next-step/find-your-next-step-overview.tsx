@@ -68,7 +68,7 @@ export function FindYourNextStepOverview({ locale }: { locale: Locale }) {
   const nextStepJourneys = getNextStepJourneys(locale);
   const copy = fynsOverviewUiCopy[locale];
   return (
-    <article className="section-lines relative overflow-hidden px-5 pb-24 pt-28 sm:px-8 sm:pt-36">
+    <article className="fyns-experience section-lines relative overflow-hidden px-5 pb-24 pt-28 sm:px-8 sm:pt-36">
       <div
         aria-hidden="true"
         className="absolute inset-x-0 top-0 h-[54rem] bg-[radial-gradient(circle_at_75%_16%,rgba(53,208,229,0.14),transparent_25rem),radial-gradient(circle_at_16%_38%,rgba(255,122,0,0.07),transparent_22rem)]"

@@ -20,7 +20,7 @@ export function BrainManualPage({ locale }: { locale: Locale }) {
   const { chapters, cognitiveNavigation, metaPattern, patternById, ui: copy } = manual;
 
   return (
-    <article className="section-lines relative overflow-hidden px-5 pb-24 pt-28 sm:px-8 sm:pt-36">
+    <article className="brain-experience section-lines relative overflow-hidden px-5 pb-24 pt-28 sm:px-8 sm:pt-36">
       <div aria-hidden="true" className="absolute inset-x-0 top-0 h-[78rem] bg-[radial-gradient(circle_at_78%_12%,rgba(184,165,255,0.16),transparent_32rem),radial-gradient(circle_at_12%_36%,rgba(53,208,229,0.11),transparent_25rem)]" />
       <div className="relative mx-auto max-w-[90rem]">
         <nav aria-label="Breadcrumb" className="font-mono text-xs text-slate-400">

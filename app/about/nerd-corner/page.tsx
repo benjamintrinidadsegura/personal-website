@@ -82,7 +82,7 @@ export default async function NerdCornerPage() {
   const globalCopy = getGlobalDictionary(locale);
 
   return (
-    <article className="section-lines relative overflow-hidden px-5 pb-24 pt-28 sm:px-8 sm:pt-36">
+    <article className="nerd-experience section-lines relative overflow-hidden px-5 pb-24 pt-28 sm:px-8 sm:pt-36">
       <div aria-hidden="true" className="absolute inset-x-0 top-0 h-[68rem] bg-[radial-gradient(circle_at_80%_8%,rgba(184,165,255,0.16),transparent_28rem),radial-gradient(circle_at_12%_35%,rgba(53,208,229,0.13),transparent_26rem)]" />
       <div className="relative mx-auto max-w-[90rem]">
         <nav aria-label={globalCopy.breadcrumbNavigation} className="font-mono text-xs text-slate-400">
@@ -106,7 +106,7 @@ export default async function NerdCornerPage() {
           </div>
         </header>
 
-        <section aria-labelledby="currently-into-title" className="border-b border-white/15 py-20 sm:py-28">
+        <section aria-labelledby="currently-into-title" className="experience-paper border-b border-white/15 py-20 sm:py-28">
           <div className="grid gap-8 lg:grid-cols-[0.34fr_1fr]">
             <div>
               <p className="font-mono text-xs font-black uppercase tracking-[0.22em] text-[#35d0e5]">01 / Now</p>
@@ -156,7 +156,7 @@ export default async function NerdCornerPage() {
           </div>
         </section>
 
-        <section aria-labelledby="reading-title" className="border-b border-white/15 py-20 sm:py-28">
+        <section aria-labelledby="reading-title" className="experience-paper border-b border-white/15 py-20 sm:py-28">
           <div className="grid overflow-hidden rounded-[2rem] border border-white/10 bg-[#071824]/80 lg:grid-cols-[0.72fr_1.28fr]">
             <div className="p-7 sm:p-10 lg:p-12">
               <p className="font-mono text-xs font-black uppercase tracking-[0.22em] text-[#c8bbff]">03 / {copy.books}</p>

@@ -67,7 +67,7 @@ export function LifeAlignmentHub() {
     const locale = useLocale();
     const localizeHref = useLocalizedHref();
     const { hub: lifeAlignmentHub, available: availableLifeAlignmentModules, future: futureLifeAlignmentModules } = getLifeAlignmentHubContent(locale);
-    return (<article className="section-lines relative overflow-hidden px-5 pb-24 pt-28 sm:px-8 sm:pt-36">
+    return (<article className="alignment-experience section-lines relative overflow-hidden px-5 pb-24 pt-28 sm:px-8 sm:pt-36">
       <div aria-hidden="true" className="absolute inset-x-0 top-0 h-[58rem] bg-[radial-gradient(circle_at_82%_12%,rgba(83,151,224,0.15),transparent_28rem),radial-gradient(circle_at_15%_34%,rgba(116,216,200,0.08),transparent_24rem),radial-gradient(circle_at_58%_60%,rgba(185,165,255,0.07),transparent_24rem)]"/>
 
       <div className="relative mx-auto max-w-[90rem]">
@@ -144,7 +144,7 @@ export function LifeAlignmentHub() {
           </div>
         </section>
 
-        <section aria-labelledby="life-principle-title" className="grid gap-10 py-20 lg:grid-cols-[0.36fr_1fr] sm:py-24">
+        <section aria-labelledby="life-principle-title" className="experience-paper grid gap-10 py-20 lg:grid-cols-[0.36fr_1fr] sm:py-24">
           <p className="font-mono text-xs font-black uppercase tracking-[0.22em] text-[#f5b971]">{lifeUiValue(locale, "Shared stance", "Gemeinsame Haltung")}</p>
           <div>
             <h2 id="life-principle-title" className="text-3xl font-black text-white sm:text-5xl">{lifeUiValue(locale, "Understand, don't measure.", "Verstehen statt vermessen.")}</h2>
