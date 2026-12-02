@@ -21,7 +21,7 @@ export function reachQueries(now: number) {
     FROM events WHERE timestamp >= '${sqlTime(start)}' AND timestamp < '${sqlTime(end)}'
     AND ${scope} AND properties.bts_reach = true AND properties.$geoip_country_code IS NOT NULL GROUP BY day, country HAVING views >= ${minimumPublicCountryViews}`;
   return { start, recent, end, countries: `SELECT country AS country, sum(views) AS since_views, sumIf(views, day >= toDate('${date(recent).slice(0, 10)}')) AS recent_views FROM (${cells}) GROUP BY country LIMIT 250`,
-    growth: `SELECT toString(day) AS day, sum(views) AS views FROM (${cells}) WHERE day >= toDate('${date(Math.max(start, end - 90 * dayMs)).slice(0, 10)}') GROUP BY day ORDER BY day LIMIT 91` };
+    growth: `SELECT toString(day) AS day_text, sum(views) AS views FROM (${cells}) WHERE day >= toDate('${date(Math.max(start, end - 90 * dayMs)).slice(0, 10)}') GROUP BY day ORDER BY day LIMIT 91` };
 }
 function publicPaths(targets: readonly PageTarget[]) {
   return [...new Set([...createPublicPageViewAllowlist(), ...targets.map((t) => t.href)])]
