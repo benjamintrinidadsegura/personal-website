@@ -191,7 +191,7 @@ function QuestionView({
         {question.context} {question.format === "short-text" ? `${ui.max} ${question.maxLength} ${ui.characters}.` : selectionInstruction(question, locale)}
       </p>
 
-      <fieldset aria-describedby={`${guidanceId}${validationMessage ? ` ${errorId}` : ""}`} className="mt-10">
+      <fieldset data-premium-answer-set aria-describedby={`${guidanceId}${validationMessage ? ` ${errorId}` : ""}`} className="mt-10">
         <legend className="flex w-full items-center gap-4 text-sm font-bold text-slate-300">
           <span>{question.format === "short-text" ? ui.draft : ui.selection}</span>
           <span className="ml-auto inline-flex min-h-8 shrink-0 items-center rounded-full border border-[#77e5b5]/40 bg-[#77e5b5]/[0.065] px-3 py-1 font-mono text-xs font-bold text-[#a8f2d2]">

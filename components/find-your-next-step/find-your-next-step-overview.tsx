@@ -44,7 +44,7 @@ function JourneyCard({ journey, index, locale }: { journey: NextStepJourney; ind
             </p>
             <StatusPill>{journey.status}</StatusPill>
           </div>
-          <div className="mt-12 grid gap-6 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end">
+          <div className="premium-path-story mt-12 grid gap-6 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end">
             <div>
               <h3 className="max-w-3xl text-3xl font-black leading-tight tracking-[-0.035em] text-white sm:text-5xl [overflow-wrap:anywhere]">
                 {journey.title}

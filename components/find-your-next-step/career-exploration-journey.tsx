@@ -684,13 +684,13 @@ export function CareerExplorationJourney() {
 
   return (
     <section className="pb-[calc(12rem+env(safe-area-inset-bottom))] pt-14 sm:pt-20 lg:pb-[calc(8.5rem+env(safe-area-inset-bottom))]">
-      <form className="mx-auto max-w-4xl py-12 sm:py-16" aria-labelledby={`${question.id}-title`} onSubmit={(event) => { event.preventDefault(); dispatch({ type: "continue" }); }}>
+      <form className="premium-question-sheet mx-auto max-w-4xl py-12 sm:py-16" aria-labelledby={`${question.id}-title`} onSubmit={(event) => { event.preventDefault(); dispatch({ type: "continue" }); }}>
         <MapLayers currentSectionIndex={currentSectionIndex} />
         <p className="mt-10 font-mono text-xs font-black uppercase tracking-[0.22em] text-slate-500">{currentSection?.title} · {ui.choice} {String(state.questionIndex + 1).padStart(2, "0")}</p>
         <h2 ref={headingRef} tabIndex={-1} style={{ outline: "none" }} id={`${question.id}-title`} className="mt-5 scroll-mb-[calc(12rem+env(safe-area-inset-bottom))] text-3xl font-black leading-tight text-white outline-none sm:text-5xl lg:scroll-mb-[calc(8.5rem+env(safe-area-inset-bottom))]">{question.prompt}</h2>
         {question.context ? <p className="mt-5 max-w-3xl text-base leading-7 text-slate-400 sm:text-lg">{question.context}</p> : null}
 
-        <fieldset aria-describedby={`${guidanceId}${state.validationMessage ? ` ${errorId}` : ""}`} className="mt-10">
+        <fieldset data-premium-answer-set aria-describedby={`${guidanceId}${state.validationMessage ? ` ${errorId}` : ""}`} className="mt-10">
           <legend className="sr-only">{question.prompt}</legend>
           <div id={guidanceId} className="flex flex-wrap items-center justify-between gap-3 text-sm text-slate-400">
             <span>{selectionInstruction(question, locale)}</span>

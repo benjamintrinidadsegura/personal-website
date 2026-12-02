@@ -41,7 +41,7 @@ function ActiveModuleCard({ module, index, href, locale }: {
           <h2 className="mt-14 text-3xl font-black leading-tight tracking-[-0.035em] text-white sm:text-4xl">{module.title}</h2>
           <p className="mt-5 flex-1 text-base leading-7 text-slate-300">{module.purpose}</p>
 
-          <dl className="mt-8 grid gap-3 border-t border-white/10 pt-6 text-sm leading-6">
+          <dl className="premium-module-facts mt-8 grid gap-3 border-t border-white/10 pt-6 text-sm leading-6">
             <div>
               <dt className="font-mono text-[10px] font-black uppercase tracking-[0.16em] text-slate-500">{lifeUiValue(locale, "For whom", "Für wen")}</dt>
               <dd className="mt-1 text-slate-200">{module.audience}</dd>

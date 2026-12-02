@@ -312,7 +312,7 @@ export function ProblemJourney() {
 
   return (
     <section className="pb-[calc(12rem+env(safe-area-inset-bottom))] pt-14 sm:pt-20 lg:pb-[calc(8.5rem+env(safe-area-inset-bottom))]">
-      <form className="mx-auto max-w-4xl py-12 sm:py-16" aria-labelledby={`${question.id}-title`} onSubmit={(event) => { event.preventDefault(); dispatch({ type: "continue" }); }}>
+      <form className="premium-question-sheet mx-auto max-w-4xl py-12 sm:py-16" aria-labelledby={`${question.id}-title`} onSubmit={(event) => { event.preventDefault(); dispatch({ type: "continue" }); }}>
         <p className="font-mono text-xs font-black uppercase tracking-[0.22em] text-slate-500">{problemSections[currentSectionIndex]?.title} · {ui.clarification} {String(state.questionIndex + 1).padStart(2, "0")}</p>
         <h2 ref={headingRef} tabIndex={-1} style={{ outline: "none" }} id={`${question.id}-title`} className="mt-5 text-3xl font-black leading-tight text-white outline-none sm:text-5xl">{question.prompt}</h2>
         {question.context ? <p className="mt-5 max-w-3xl text-lg leading-7 text-slate-400">{question.context}</p> : null}
@@ -323,7 +323,7 @@ export function ProblemJourney() {
             <textarea id={question.id} name={question.id} value={values[0] ?? ""} maxLength={question.maxLength} rows={5} aria-describedby={`${guidanceId}${state.validationMessage ? ` ${errorId}` : ""}`} onChange={(event) => dispatch({ type: "set-text", questionId: question.id, value: event.target.value })} className="mt-4 w-full resize-y rounded-2xl border border-white/15 bg-white/[0.03] p-5 text-lg leading-8 text-white focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#b8a5ff]" />
           </div>
         ) : (
-          <fieldset aria-describedby={`${guidanceId}${state.validationMessage ? ` ${errorId}` : ""}`} className="mt-10">
+          <fieldset data-premium-answer-set aria-describedby={`${guidanceId}${state.validationMessage ? ` ${errorId}` : ""}`} className="mt-10">
             <legend className="sr-only">{question.prompt}</legend>
             <div id={guidanceId} className="flex flex-wrap items-center justify-between gap-3 text-sm text-slate-400"><span>{selectionInstruction(question, locale)}</span><span className="ml-auto inline-flex min-h-8 items-center rounded-full border border-[#b8a5ff]/40 bg-[#b8a5ff]/[0.06] px-3 py-1 font-mono text-xs font-bold text-[#d1c7ff]">{formatProblemSelectionCount(values.length, question.maxSelections, locale)}</span></div>
             <div className="mt-5 grid gap-3 sm:grid-cols-2">

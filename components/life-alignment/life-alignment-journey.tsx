@@ -212,7 +212,7 @@ function ResultView({ result, onEdit, restart }: {
       <div aria-hidden="true" className="absolute inset-x-0 top-0 h-[50rem] bg-[radial-gradient(circle_at_78%_10%,rgba(245,185,113,0.15),transparent_28rem)]"/>
       <div data-fyns-result-page-content className="relative mx-auto max-w-6xl">
         <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between"><Link href={localizeHref("/")} className="font-mono text-xs text-slate-400 hover:text-white">Digital HQ / Life Alignment</Link>{restart}</div>
-        <header className="max-w-5xl border-b border-white/15 py-16 sm:py-20">
+        <header className="premium-result-opening max-w-5xl border-b border-white/15 py-16 sm:py-20">
           <p className="font-mono text-xs font-black uppercase tracking-[0.24em] text-[#f5b971]">{lifeUiValue(locale, "Private qualitative snapshot", "Private qualitative Momentaufnahme")}</p>
           <h1 tabIndex={-1} data-life-result-heading className="mt-6 text-[clamp(3rem,8vw,7rem)] font-black leading-[0.9] tracking-[-0.055em] text-white outline-none">{result.title}</h1>
           <p className="mt-8 max-w-4xl text-lg leading-8 text-slate-300">{result.description}</p>
@@ -301,7 +301,7 @@ export function LifeAlignmentJourney() {
     return (<article className="self-alignment-product product-workspace section-lines relative min-h-screen px-5 pb-48 pt-28 sm:px-8 sm:pt-36">
       <div className="mx-auto max-w-5xl">
         <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between"><Link href={localizeHref("/life-alignment")} onClick={(event) => { event.preventDefault(); dispatch({ type: "request-restart" }); }} className="font-mono text-xs text-slate-400 hover:text-white">Life Alignment</Link>{restart}</div>
-        <form onSubmit={(event) => { event.preventDefault(); dispatch({ type: "continue" }); }} noValidate>
+        <form className="premium-life-question-sheet" onSubmit={(event) => { event.preventDefault(); dispatch({ type: "continue" }); }} noValidate>
           <CurrentSection answers={state.answers} dispatch={dispatch}/>
           {state.validationMessage ? <div ref={errorRef} tabIndex={-1} role="alert" className="mt-10 rounded-2xl border border-[#ffb36d]/40 bg-[#ffb36d]/10 p-5 font-bold leading-7 text-[#ffd3a8] outline-none">{state.validationMessage}</div> : null}
           <HumanContextJourneyDock sections={content.sections} currentSectionIndex={state.sectionIndex} accent={ACCENT} backLabel={lifeUiValue(locale, "Back", "Zurück")} nextLabel={state.sectionIndex === 4 ? (lifeUiValue(locale, "View snapshot", "Momentaufnahme ansehen")) : (lifeUiValue(locale, "Continue", "Weiter"))} onBack={() => dispatch({ type: "back" })}/>

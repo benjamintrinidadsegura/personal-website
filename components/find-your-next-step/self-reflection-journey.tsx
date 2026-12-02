@@ -698,7 +698,7 @@ export function SelfReflectionJourney() {
         </h2>
         {question.context ? <p className="mt-5 max-w-3xl text-base leading-7 text-slate-400 sm:text-lg">{question.context}</p> : null}
 
-        <fieldset aria-describedby={`${guidanceId}${state.validationMessage ? ` ${errorId}` : ""}`} className="mt-10">
+        <fieldset data-premium-answer-set aria-describedby={`${guidanceId}${state.validationMessage ? ` ${errorId}` : ""}`} className="mt-10">
           <legend className="sr-only">{question.prompt}</legend>
           <div id={guidanceId} className="flex flex-wrap items-center justify-between gap-3 text-sm text-slate-400">
             <span>{selectionInstruction(question, locale)}</span>
