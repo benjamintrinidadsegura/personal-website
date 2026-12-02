@@ -38,7 +38,7 @@ export function FindYourNextStepJourney({ journey, locale }: { journey: NextStep
   return (
     <article
       style={{ "--journey-accent": journey.accent } as CSSProperties}
-      className="section-lines relative overflow-hidden px-5 pb-24 pt-28 sm:px-8 sm:pt-36"
+      className="fyns-journey-page section-lines relative overflow-hidden px-5 pb-24 pt-28 sm:px-8 sm:pt-36"
     >
       <div
         aria-hidden="true"
@@ -49,7 +49,7 @@ export function FindYourNextStepJourney({ journey, locale }: { journey: NextStep
       <div className="relative mx-auto max-w-6xl">
         <FindYourNextStepJourneyBreadcrumb journey={journey} locale={locale} />
 
-        <header className="grid min-h-[64svh] items-center gap-12 border-b border-white/15 py-16 lg:grid-cols-[1.12fr_0.88fr] lg:py-24">
+        <div className="fyns-journey-opening"><header className="grid min-h-[64svh] items-center gap-12 border-b border-white/15 py-16 lg:grid-cols-[1.12fr_0.88fr] lg:py-24">
           <div>
             <p className="font-mono text-xs font-black uppercase tracking-[0.28em] text-[var(--journey-accent)]">
               Find Your Next Step / {copy.path} {journey.number}
@@ -69,7 +69,7 @@ export function FindYourNextStepJourney({ journey, locale }: { journey: NextStep
               {copy.buildingText}
             </p>
           </aside>
-        </header>
+        </header></div>
 
         <section aria-labelledby="journey-expectations-title" className="grid gap-10 border-b border-white/15 py-20 lg:grid-cols-[0.38fr_1fr] sm:py-24">
           <p className="font-mono text-xs uppercase tracking-[0.22em] text-[var(--journey-accent)]">{copy.expect}</p>

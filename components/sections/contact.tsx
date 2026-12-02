@@ -32,7 +32,7 @@ export async function Contact() {
   const contactCategories = contactCategoriesByLocale[locale];
   const emailCopy = emailContactByLocale[locale];
   return (
-    <section id="contact" aria-labelledby="contact-title" className="contact-signal border-t border-white/10 px-5 py-24 sm:px-8 sm:py-32">
+    <section data-contact-chapter id="contact" aria-labelledby="contact-title" className="contact-signal border-t border-white/10 px-5 py-24 sm:px-8 sm:py-32">
       <Reveal className="mx-auto max-w-[90rem]">
         <div className="grid gap-12 border-y border-white/15 py-14 lg:grid-cols-[1.15fr_0.85fr] lg:items-end">
           <div><p className="text-xs font-black uppercase tracking-[0.34em] text-[#35d0e5]">{copy.eyebrow}</p><h2 id="contact-title" className="mt-6 max-w-4xl text-5xl font-black leading-[0.96] tracking-[-0.04em] text-white sm:text-7xl">{copy.title}</h2><p className="mt-7 max-w-3xl text-lg leading-8 text-slate-300">{copy.introduction}</p><nav aria-label={copy.projectsAriaLabel} className="mt-9 flex flex-wrap gap-3"><Link href={localizeHref("/projects/goatrecrutainer", locale)} className="inline-flex min-h-12 items-center rounded-full bg-[#35d0e5] px-6 py-3 font-black text-[#041018] transition hover:-translate-y-0.5 hover:bg-[#73e3f1]">{copy.goat} →</Link><Link href={localizeHref("/projects/ratecom", locale)} className="inline-flex min-h-12 items-center rounded-full border border-white/20 px-6 py-3 font-black text-white transition hover:-translate-y-0.5 hover:border-[#ff9a3d]">{copy.ratecom} →</Link></nav></div>

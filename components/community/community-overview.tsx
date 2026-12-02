@@ -22,7 +22,7 @@ export function CommunityOverview({ locale, feed, dataset, demo = false, partici
   const map = createWorldMapGeometry(connections);
   const href = (path: string) => localizeHref(path, locale);
   const echoEntry = demo ? "/community-review?view=echo" : "/echowall";
-  return <article className="community-page min-h-svh px-4 pb-20 pt-24 sm:px-7 sm:pt-28">
+  return <article className="community-overview-experience community-page min-h-svh px-4 pb-20 pt-24 sm:px-7 sm:pt-28">
     <div className="community-wrap">
       <header>
         <p className="community-kicker">BTSHQ / {copy.community}</p>
@@ -30,7 +30,7 @@ export function CommunityOverview({ locale, feed, dataset, demo = false, partici
         <p className="mt-2 text-base text-slate-300">{copy.intro}</p>
       </header>
       <CommunityNav locale={locale} current="/community" />
-      <ReachDashboard locale={locale} shapes={getReachShapes(Object.values(dataset).some((period) => period.status === "available"))} dataset={dataset} embedded demo={demo}>
+      <div className="community-atlas-chapter"><ReachDashboard locale={locale} shapes={getReachShapes(Object.values(dataset).some((period) => period.status === "available"))} dataset={dataset} embedded demo={demo}>
         <section className="my-5 border-t border-[#355568] pt-5" aria-labelledby="community-voices">
           <h2 id="community-voices" className="mb-3 text-2xl font-bold">{copy.voices}</h2>
           {feed.echoes.length ? <EchoCards echoes={feed.echoes.slice(0, 2)} locale={locale} />
@@ -39,8 +39,8 @@ export function CommunityOverview({ locale, feed, dataset, demo = false, partici
             {participation ? copy.contribute : copy.openWall} →
           </Link>
         </section>
-      </ReachDashboard>
-      <section className="community-panel mt-6 grid items-center gap-4 p-4 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] sm:p-5" aria-labelledby="community-connections">
+      </ReachDashboard></div>
+      <section className="community-connections-chapter experience-paper community-panel mt-6 grid items-center gap-4 p-4 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] sm:p-5" aria-labelledby="community-connections">
         <div>
           <h2 id="community-connections" className="text-2xl font-bold">{copy.relationships}</h2>
           <p className="mt-2 text-[#a2deea]">{new Intl.NumberFormat(locale).format(connections.reduce((total, entry) => total + entry.relationships.length, 0))} · {copy.connections}</p>

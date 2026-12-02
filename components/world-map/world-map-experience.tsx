@@ -414,7 +414,7 @@ export function WorldMapExperience({ geometry, children }: { geometry: WorldMapG
       <div className="relative mx-auto max-w-[90rem]">
         <nav aria-label={copy.breadcrumb} className="font-mono text-xs text-slate-400"><ol className="flex items-center gap-2"><li><Link href={href("/")} className="inline-flex min-h-11 items-center hover:text-white">Digital HQ</Link></li><li aria-hidden="true">/</li><li aria-current="page" className="text-[#35d0e5]">{copy.breadcrumb}</li></ol></nav>
 
-        <CommunityNav locale={locale} current="/world" /><header className="grid min-w-0 gap-3 border-b border-white/15 py-2 lg:grid-cols-[1fr_0.8fr] lg:items-end">
+        <CommunityNav locale={locale} current="/world" /><header className="world-atlas-opening grid min-w-0 gap-3 border-b border-white/15 py-2 lg:grid-cols-[1fr_0.8fr] lg:items-end">
           <div><p className="font-mono text-xs font-black uppercase tracking-[0.28em] text-[#35d0e5]">Connection Map · {copy.eyebrow}</p><h1 className="living-title mt-2 max-w-5xl text-[clamp(2rem,4vw,3.55rem)] tracking-[-0.055em]">{copy.title}</h1></div>
           <div className="border-l-2 border-[#9bdff1] pl-6 sm:pl-8"><p className="text-base font-bold leading-6 text-white sm:text-lg">{copy.subtitle}</p><p className="mt-2 text-sm leading-6 living-muted">{copy.privacyNote}</p></div>
         </header>

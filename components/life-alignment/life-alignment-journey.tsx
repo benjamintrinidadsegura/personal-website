@@ -208,7 +208,7 @@ function ResultView({ result, onEdit, restart }: {
     const localizeHref = useLocalizedHref();
     const copyText = buildLifeAlignmentClipboardSummary(result, locale);
     const disclaimer = lifeUiValue(locale, "This snapshot organises your own answers. It is not an evaluation of your life or medical, psychological, legal, financial or other professional advice.", LIFE_ALIGNMENT_DISCLAIMER);
-    return (<article data-fyns-result-page className="section-lines relative overflow-hidden px-5 pb-24 pt-28 sm:px-8 sm:pt-36">
+    return (<article data-fyns-result-page className="self-alignment-product product-workspace section-lines relative overflow-hidden px-5 pb-24 pt-28 sm:px-8 sm:pt-36">
       <div aria-hidden="true" className="absolute inset-x-0 top-0 h-[50rem] bg-[radial-gradient(circle_at_78%_10%,rgba(245,185,113,0.15),transparent_28rem)]"/>
       <div data-fyns-result-page-content className="relative mx-auto max-w-6xl">
         <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between"><Link href={localizeHref("/")} className="font-mono text-xs text-slate-400 hover:text-white">Digital HQ / Life Alignment</Link>{restart}</div>
@@ -287,7 +287,7 @@ export function LifeAlignmentJourney() {
             return <ResultView result={output.result} onEdit={(sectionIndex) => dispatch({ type: "edit-section", sectionIndex })} restart={restart}/>;
     }
     if (state.phase === "intro")
-        return (<article className="section-lines relative overflow-hidden px-5 pb-24 pt-28 sm:px-8 sm:pt-36">
+        return (<article className="self-alignment-product product-workspace section-lines relative overflow-hidden px-5 pb-24 pt-28 sm:px-8 sm:pt-36">
       <div aria-hidden="true" className="absolute inset-x-0 top-0 h-[55rem] bg-[radial-gradient(circle_at_78%_10%,rgba(245,185,113,0.15),transparent_30rem)]"/>
       <div className="relative mx-auto max-w-6xl">
         <nav aria-label={lifeUiValue(locale, "Breadcrumb", "Brotkrümelnavigation")} className="font-mono text-xs text-slate-400"><Link href={localizeHref("/")} className="inline-flex min-h-11 items-center hover:text-white">Digital HQ</Link> <span aria-hidden="true">/</span> <span aria-current="page" className="text-[#f5b971]">Life Alignment</span></nav>
@@ -298,7 +298,7 @@ export function LifeAlignmentJourney() {
     </article>);
     const sections = [AreasSection, RealitySection, DirectionSection, ContextSection, FocusSection] as const;
     const CurrentSection = sections[state.sectionIndex] ?? AreasSection;
-    return (<article className="section-lines relative min-h-screen px-5 pb-48 pt-28 sm:px-8 sm:pt-36">
+    return (<article className="self-alignment-product product-workspace section-lines relative min-h-screen px-5 pb-48 pt-28 sm:px-8 sm:pt-36">
       <div className="mx-auto max-w-5xl">
         <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between"><Link href={localizeHref("/life-alignment")} onClick={(event) => { event.preventDefault(); dispatch({ type: "request-restart" }); }} className="font-mono text-xs text-slate-400 hover:text-white">Life Alignment</Link>{restart}</div>
         <form onSubmit={(event) => { event.preventDefault(); dispatch({ type: "continue" }); }} noValidate>

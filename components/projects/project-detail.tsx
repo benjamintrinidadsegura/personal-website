@@ -21,7 +21,8 @@ export function ProjectDetail({ project, locale }: { project: Project; locale: L
       <div className="relative mx-auto max-w-6xl">
         <Link href={localizeHref("/#building", locale)} className="inline-flex items-center gap-2 rounded-full border border-white/15 px-4 py-2 text-sm font-bold text-slate-300 transition hover:border-[var(--project-accent)] hover:text-white">{copy.back}</Link>
 
-        <header className="mt-14 border-b border-white/15 pb-14 sm:mt-20 sm:pb-20">
+        <header className="project-case-opening mt-14 border-b border-white/15 pb-14 sm:mt-20 sm:pb-20">
+          <div className="project-case-story">
           <div className="flex flex-wrap items-center gap-4">
             <span className="grid h-16 min-w-16 place-items-center rounded-2xl border border-[var(--project-accent)] px-3 font-mono text-sm font-black tracking-widest text-[var(--project-accent)]">{project.monogram}</span>
             <div><p className="font-mono text-xs uppercase tracking-[0.22em] text-[var(--project-accent)]">{project.category}</p><p className="mt-2 text-sm font-bold text-slate-400">{copy.status} / {copy.statusLabels[project.status]}</p></div>
@@ -31,6 +32,8 @@ export function ProjectDetail({ project, locale }: { project: Project; locale: L
           <p className="mt-7 max-w-4xl text-2xl font-black leading-snug text-white sm:text-3xl">{project.claim ?? project.pitch}</p>
           {project.positioning ? <p className="mt-7 max-w-3xl text-lg leading-8 text-slate-200">{project.positioning}</p> : <p className="mt-6 max-w-3xl text-lg leading-8 text-slate-300">{project.description}</p>}
           {project.externalUrl ? <div className="mt-9"><a href={project.externalUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center gap-3 rounded-full border border-[var(--project-accent)]/55 bg-[var(--project-accent)]/[0.07] px-6 py-3 font-black text-white transition hover:-translate-y-0.5 hover:border-[var(--project-accent)] focus-visible:outline-[var(--project-accent)]"><span>{project.externalLabel}</span><span className="font-mono text-xs uppercase tracking-[0.14em] text-[var(--project-accent)]">{copy.externalWebsite}</span></a></div> : null}
+          </div>
+          <aside className="project-case-mark" aria-label={copy.projectStatusLabel}><span aria-hidden="true">{project.monogram}</span><p>{project.category}</p><strong>{copy.statusLabels[project.status]}</strong><a href="#project-brief">{copy.detailLabels[2]} <span aria-hidden="true">↓</span></a></aside>
         </header>
 
         <section aria-labelledby="vision-title" className="experience-paper grid gap-7 border-b border-white/15 py-14 lg:grid-cols-[0.4fr_1fr] sm:py-20">
@@ -51,8 +54,8 @@ export function ProjectDetail({ project, locale }: { project: Project; locale: L
 
         {project.plannedElements ? <section aria-labelledby="elements-title" className="grid gap-7 border-b border-white/15 py-14 lg:grid-cols-[0.4fr_1fr] sm:py-20"><p className="font-mono text-xs uppercase tracking-[0.24em] text-[var(--project-accent)]">{copy.plannedEyebrow}</p><div><h2 id="elements-title" className="text-3xl font-black text-white sm:text-5xl">{copy.plannedTitle}</h2><ul className="mt-8 grid gap-3 sm:grid-cols-2">{project.plannedElements.map((element, index) => <li key={element} className="flex gap-3 border-b border-white/10 pb-3 text-slate-300"><span className="font-mono text-xs text-[var(--project-accent)]">0{index + 1}</span>{element}</li>)}</ul></div></section> : null}
 
-        <section aria-label={copy.projectStatusLabel} className="grid border-l border-t border-white/10 md:grid-cols-2">
-          {details.map((detail) => <div key={detail.label} className="min-h-64 border-b border-r border-white/10 bg-[#061521]/70 p-7 sm:p-9"><p className="font-mono text-xs uppercase tracking-[0.2em] text-[var(--project-accent)]">{detail.label}</p><h2 className="mt-8 text-2xl font-black text-white">{detail.title}</h2>{Array.isArray(detail.text) ? <ul className="mt-4 grid gap-2 text-slate-300">{detail.text.map((item) => <li key={item} className="flex gap-3"><span aria-hidden="true" className="text-[var(--project-accent)]">→</span>{item}</li>)}</ul> : <p className="mt-4 leading-7 text-slate-300">{detail.text}</p>}</div>)}
+        <section id="project-brief" aria-label={copy.projectStatusLabel} className="project-case-brief">
+          {details.map((detail, index) => <div key={detail.label} className="project-brief-chapter"><span className="project-brief-number" aria-hidden="true">0{index + 1}</span><div><p className="font-mono text-xs uppercase tracking-[0.2em] text-[var(--project-accent)]">{detail.label}</p><h2 className="mt-5 text-2xl font-black text-white">{detail.title}</h2>{Array.isArray(detail.text) ? <ul className="mt-4 grid gap-2 text-slate-300">{detail.text.map((item) => <li key={item} className="flex gap-3"><span aria-hidden="true" className="text-[var(--project-accent)]">→</span>{item}</li>)}</ul> : <p className="mt-4 leading-7 text-slate-300">{detail.text}</p>}</div></div>)}
         </section>
 
         {project.mediaNote ? <aside className="mt-12 border-l-2 border-[var(--project-accent)] bg-white/[0.025] p-6"><p className="font-mono text-xs uppercase tracking-[0.2em] text-[var(--project-accent)]">{copy.mediaEyebrow}</p><p className="mt-3 text-slate-300">{project.mediaNote}</p></aside> : null}

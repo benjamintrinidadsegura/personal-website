@@ -105,6 +105,7 @@ export default async function SpotlightPage({ params }: SpotlightPageProps) {
           <p className="mt-12 max-w-5xl text-xl font-bold leading-relaxed text-slate-200 sm:text-3xl">{spotlight.subtitle}</p>
         </header>
 
+        <nav className="profile-chapter-nav" aria-label={copy.inConversation}><a href="#conversation-title">{copy.why}</a><a href="#video-title">{copy.fullConversation}</a><a href="#takeaways-title">{copy.takeaways}</a></nav>
         {spotlight.cover && <figure className="border-b border-white/15 py-16 sm:py-24"><div className="overflow-hidden border border-white/10 bg-[#031426]"><Image src={spotlight.cover.src} alt={spotlight.cover.alt} width={1280} height={720} priority sizes="(max-width: 1440px) 100vw, 1440px" className="h-auto w-full" /></div></figure>}
 
         <section aria-labelledby="conversation-title" className="experience-paper grid min-w-0 grid-cols-1 gap-10 border-b border-white/15 py-20 lg:grid-cols-[0.35fr_1fr]">

@@ -34,7 +34,7 @@ export default async function WritingPage() {
   const sourceLang = (language: WritingLanguage) => language === locale ? undefined : language;
 
   return (
-    <article className="writing-editorial section-lines relative overflow-hidden px-5 pb-24 pt-28 sm:px-8 sm:pt-36">
+    <article className="writing-frontpage writing-editorial section-lines relative overflow-hidden px-5 pb-24 pt-28 sm:px-8 sm:pt-36">
       <div aria-hidden="true" className="absolute inset-x-0 top-0 h-[52rem] bg-[radial-gradient(circle_at_74%_18%,rgba(53,208,229,0.15),transparent_28rem),radial-gradient(circle_at_18%_44%,rgba(255,122,0,0.06),transparent_22rem)]" />
       <div className="relative mx-auto max-w-[90rem]">
         <nav aria-label={globalCopy.breadcrumbNavigation} className="font-mono text-xs text-slate-400"><Link href={localizeHref("/", locale)} className="inline-flex min-h-11 items-center hover:text-white">Digital HQ</Link> / <span aria-current="page" className="text-[#35d0e5]">Writing</span></nav>
@@ -42,6 +42,7 @@ export default async function WritingPage() {
           <div><p className="text-xs font-black uppercase tracking-[0.3em] text-[#35d0e5]">{copy.eyebrow}</p><h1 className="mt-7 whitespace-pre-line text-[clamp(3.7rem,11vw,9rem)] font-black leading-[0.84] tracking-[-0.06em] text-white">{copy.title}</h1></div>
           <p className="border-l border-[#ff9a3d] pl-7 text-xl font-bold leading-9 text-slate-200">{copy.introduction}</p>
         </header>
+        {featured && <nav className="writing-editions-nav" aria-label={copy.eyebrow}><a href="#writing-featured">{copy.featured}<span aria-hidden="true">↗</span></a>{latest.length > 0 && <a href="#latest-writing-title">{copy.latest}<span aria-hidden="true">↓</span></a>}</nav>}
         {result.status === "unavailable" ? (
           <section role="status" aria-labelledby="unavailable-writing-title" data-writing-index-unavailable className="border-b border-white/15 py-20">
             <h2 id="unavailable-writing-title" className="text-3xl font-black text-white">{copy.unavailableTitle}</h2>
@@ -49,7 +50,7 @@ export default async function WritingPage() {
             <WritingRetryButton locale={locale} />
           </section>
         ) : featured ? (
-          <section aria-labelledby="featured-writing-title" className="border-b border-white/15 py-20 sm:py-28">
+          <section id="writing-featured" aria-labelledby="featured-writing-title" className="writing-lead-story border-b border-white/15 py-20 sm:py-28">
             <p className="font-mono text-xs uppercase tracking-[0.22em] text-[#ff9a3d]">{copy.featured}</p>
             <Link href={localizeHref(`/writing/${featured.slug}`, locale)} className="writing-index-featured group mt-8 grid gap-8 p-7 sm:p-10 lg:grid-cols-[minmax(0,1fr)_15rem]">
               <div>

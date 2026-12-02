@@ -50,9 +50,9 @@ export function TeamSoloResultView({ result, locale }: { result: TeamSoloInsight
   const heading = useRef<HTMLHeadingElement>(null);
   useRelationshipPrintMode();
   useEffect(() => { heading.current?.focus({ preventScroll: true }); window.scrollTo({ top: 0, behavior: "instant" }); }, []);
-  return <article data-fyns-result-page className="section-lines px-5 pb-24 pt-28 sm:px-8 sm:pt-36"><div className="mx-auto max-w-3xl" data-fyns-result-page-content>
+  return <article data-fyns-result-page className="team-result-product product-workspace section-lines px-5 pb-24 pt-28 sm:px-8 sm:pt-36"><div className="mx-auto max-w-3xl" data-fyns-result-page-content>
     <header className="border-b border-white/15 pb-8"><p className="font-mono text-xs font-bold uppercase tracking-[0.16em] text-sky-200 print:text-[#17212b]">{relationshipText(moduleDefinition.title, locale)} · Solo</p><h1 ref={heading} tabIndex={-1} className="mt-5 text-4xl font-black leading-tight text-white print:text-[#17212b] outline-offset-8 focus-visible:outline-2 focus-visible:outline-sky-200 sm:text-6xl">{teamInsightText("current", locale)}</h1><p className="mt-5 text-sm text-slate-300 print:text-[#17212b]">{result.answeredRequired}/{result.required} {teamInsightText("count", locale)}</p></header>
-    <TeamContent result={result} locale={locale}/>
+    <div className="team-result-reading"><TeamContent result={result} locale={locale}/></div>
     <button type="button" onClick={() => window.print()} className="mt-10 min-h-12 rounded-full bg-sky-200 px-6 font-bold text-[#061824] outline-offset-4 focus-visible:outline-2 focus-visible:outline-sky-200">{relationshipUi(locale, "print")}</button>
     <section aria-hidden="true" className="fyns-print-document" data-fyns-print-document="life-alignment-relationship-solo"><header className="fyns-print-header"><p className="fyns-print-brand">Life Alignment · {relationshipText(moduleDefinition.title, locale)} · Solo</p><h1>{teamInsightText("current", locale)}</h1></header><TeamContent result={result} locale={locale} print/></section>
   </div></article>;

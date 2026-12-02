@@ -90,7 +90,7 @@ export function FindYourNextStepOverview({ locale }: { locale: Locale }) {
           </ol>
         </nav>
 
-        <header className="grid min-h-[68svh] items-center gap-14 border-b border-white/15 py-16 lg:grid-cols-[1.12fr_0.88fr] lg:py-24">
+        <div className="fyns-directory-opening"><header className="grid min-h-[68svh] items-center gap-14 border-b border-white/15 py-16 lg:grid-cols-[1.12fr_0.88fr] lg:py-24">
           <div>
             <div className="flex flex-wrap items-center gap-4">
               <p className="text-xs font-black uppercase tracking-[0.3em] text-[#35d0e5]">{findYourNextStep.eyebrow}</p>
@@ -118,7 +118,7 @@ export function FindYourNextStepOverview({ locale }: { locale: Locale }) {
 
         <div className="border-b border-white/15 py-10 sm:py-14">
           <ContextScene scene={getLocalizedFynsContextScene("overview", locale)} priority />
-        </div>
+        </div></div>
 
         <section aria-labelledby="fyns-paths-title" className="border-b border-white/15 py-20 sm:py-28">
           <div id="fyns-paths-title">

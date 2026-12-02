@@ -139,13 +139,16 @@ export default async function WritingArticlePage({ params, searchParams }: { par
               </div>
             </div>
           </header>
-          <section aria-label={copy.contentLabel} className="mx-auto max-w-[68ch] py-16 sm:py-28">
+          <div className="article-reading-layout">
+          <aside className="article-reading-rail"><a href="#article-reading">{copy.contentLabel} <span aria-hidden="true">↓</span></a><time dateTime={article.publishedAt}>{dateFormatter.format(new Date(article.publishedAt))}</time><p>{article.readingMinutes} {copy.minRead}</p></aside>
+          <section id="article-reading" aria-label={copy.contentLabel} className="article-reading-paper mx-auto max-w-[68ch] py-16 sm:py-28">
             <aside lang={localeDetails[locale].htmlLang} className="writing-share-guide" aria-label={shareCopy.dialogTitle}>
               <div><p className="writing-share-guide-eyebrow">{shareCopy.articleTrigger}</p><p className="writing-share-guide-title">{shareCopy.dialogTitle}</p></div>
               <div className="writing-share-guide-actions"><ShareArticleTrigger copy={shareCopy} featured source={articleShareSource} /><ShareFormatSignal copy={shareCopy} detailed /></div>
             </aside>
             {article.bodyJson ? <WritingDocument document={article.bodyJson} shareContext={shareContext} shareCopy={shareCopy} /> : <ArticleBody body={article.body} shareContext={shareContext} shareCopy={shareCopy} />}
           </section>
+          </div>
         </div>
         <Suspense fallback={null}><ContentContinuation source={{ kind: "writing", slug: article.slug }} locale={locale} article={article} /></Suspense>
         <NewsletterCta />

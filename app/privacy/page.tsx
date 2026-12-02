@@ -82,7 +82,7 @@ export default async function PrivacyPage() {
   const sections = Object.entries(releaseCopy.sections);
 
   return (
-    <article className="px-5 pb-24 pt-28 sm:px-8 sm:pt-36">
+    <article className="privacy-document px-5 pb-24 pt-28 sm:px-8 sm:pt-36">
       <div className="mx-auto max-w-4xl">
         <nav aria-label={globalCopy.breadcrumbNavigation} className="font-mono text-xs text-slate-400">
           <Link href={localizeHref("/", locale)} className="inline-flex min-h-11 items-center hover:text-white">Digital HQ</Link> / <span aria-current="page" className="text-[#35d0e5]">{copy.breadcrumb}</span>
@@ -104,6 +104,7 @@ export default async function PrivacyPage() {
           </aside>
         </header>
 
+        <nav className="legal-section-index" aria-label={copy.heading}>{sections.map(([key, section]) => <a key={key} href={`#${key}`}>{section.title}</a>)}</nav>
         <PrivacySections sections={sections.slice(0, 3)} />
 
         <section id="writing-translations" aria-labelledby="writing-translations-privacy-title" className="scroll-mt-28 border-b border-white/15 py-14">

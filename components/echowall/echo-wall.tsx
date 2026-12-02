@@ -26,7 +26,7 @@ export function EchoWall({ locale, feed, query, formToken, countryReady = false,
     const destination = echoFeedUrl(href, { ...query, ...patch });
     return demo ? destination + (destination.includes("?") ? "&" : "?") + "view=echo" : destination;
   };
-  return <article className="community-page min-h-svh px-4 pb-20 pt-24 sm:px-7 sm:pt-28">
+  return <article className="echo-wall-experience community-page min-h-svh px-4 pb-20 pt-24 sm:px-7 sm:pt-28">
     <div className="community-wrap max-w-[65rem]">
       <CommunityNav locale={locale} current="/echowall" />
       {demo && <p className="community-kicker mb-3">{copy.demo}</p>}
@@ -34,6 +34,7 @@ export function EchoWall({ locale, feed, query, formToken, countryReady = false,
         <h1 className="community-heading">{submissionsDisabled ? "EchoWall" : copy.contribute}</h1>
         <p className="mt-2 text-base text-slate-300">{echoCopy.page.intro}</p>
       </header>
+      <div className="echo-conversation-layout">
       <section id="leave-an-echo" aria-label={copy.contribute} className="community-panel echo-composer scroll-mt-24 p-4 sm:p-5">
         <p className="mb-4 text-sm text-slate-200">{echoCopy.page.moderationBody}</p>
         <EchoForm formToken={formToken} copy={echoCopy.form} optionalLabel={copy.details}
@@ -69,6 +70,7 @@ export function EchoWall({ locale, feed, query, formToken, countryReady = false,
           {query.page * echoPageSize < feed.matched && <Link className="reach-period" href={url({ page: query.page + 1 })}>{copy.next}</Link>}
         </nav>}
       </section>
+      </div>
       <section className="mt-8 border-t border-[#355568] pt-5">
         <h2 className="font-bold">{echoCopy.page.privacyTitle}</h2>
         <p className="mt-2 text-sm leading-6 text-slate-300">{echoCopy.page.privacyBody}</p>

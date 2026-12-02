@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { getLocalizedPublishedSpotlights, getPeopleCopy } from "@/data/i18n/people";
 import { createLocalizedMetadata } from "@/lib/i18n/metadata";
 import { localizeHref } from "@/lib/i18n/routing";
@@ -41,20 +42,21 @@ export default async function PeoplePage() {
             <div><h2 id="people-title" className="text-4xl font-black leading-tight text-white sm:text-6xl">{copy.indexTitle}</h2><p className="mt-5 max-w-3xl text-lg leading-8 text-slate-400">{copy.indexDescription}</p></div>
           </div>
 
-          <ol className="border-b border-white/15">
+          <ol className="people-story-grid border-b border-white/15">
             {publishedSpotlights.map((spotlight, index) => (
               <li key={spotlight.id}>
                 <Link href={localizeHref(`/people/${spotlight.slug}`, locale)} className="group grid gap-8 border-t border-white/10 py-12 transition hover:bg-white/[0.025] focus-visible:bg-white/[0.025] sm:px-6 lg:grid-cols-[0.16fr_0.84fr_1.2fr] lg:items-start lg:py-16">
-                  <div className="flex items-center justify-between lg:block">
+                  <div className="people-story-visual flex items-center justify-between lg:block">
+                    {spotlight.cover ? <Image src={spotlight.cover.src} alt={spotlight.cover.alt} width={1280} height={720} sizes="(max-width: 700px) 100vw, 50vw" className="people-story-cover" /> : <span className="people-story-initials" aria-hidden="true">{spotlight.fullName.split(" ").map((part) => part[0]).slice(0, 2).join("")}</span>}
                     <span className="font-mono text-4xl font-black tracking-[-0.05em] text-white/15 transition group-hover:text-[#ff9a3d]">{String(index + 1).padStart(2, "0")}</span>
                     <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#35d0e5] lg:mt-5 lg:block">{spotlight.format}</span>
                   </div>
-                  <div>
+                  <div className="people-story-person">
                     <h3 className="break-words text-4xl font-black leading-none tracking-[-0.035em] text-white sm:text-5xl">{spotlight.fullName}</h3>
                     {spotlight.displayName !== spotlight.fullName && <p className="mt-3 font-mono text-xs uppercase tracking-[0.18em] text-[#ff9a3d]">{copy.publicName} / {spotlight.displayName}</p>}
                     <p className="mt-5 font-bold leading-7 text-slate-200">{spotlight.professionalContext}</p>
                   </div>
-                  <div>
+                  <div className="people-story-context">
                     <p className="text-xl font-black leading-snug text-white sm:text-2xl">{spotlight.shortIntroduction}</p>
                     <ul aria-label={copy.topicsLabel} className="mt-7 flex flex-wrap gap-x-4 gap-y-2">{spotlight.expertise.slice(0, 5).map((topic) => <li key={topic} className="font-mono text-[10px] uppercase tracking-[0.15em] text-slate-500">{topic}</li>)}</ul>
                     <p className="mt-8 font-black text-[#35d0e5]">{copy.openConversation} <span aria-hidden="true" className="inline-block transition-transform group-hover:translate-x-1">→</span></p>

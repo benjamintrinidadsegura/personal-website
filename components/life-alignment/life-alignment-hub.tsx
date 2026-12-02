@@ -79,7 +79,7 @@ export function LifeAlignmentHub() {
           </ol>
         </nav>
 
-        <header className="grid min-h-[66svh] items-center gap-14 border-b border-white/15 py-16 lg:grid-cols-[1.08fr_0.92fr] lg:py-24">
+        <div className="alignment-directory-opening"><header className="grid min-h-[66svh] items-center gap-14 border-b border-white/15 py-16 lg:grid-cols-[1.08fr_0.92fr] lg:py-24">
           <div>
             <div className="flex flex-wrap items-center gap-4">
               <p className="font-mono text-xs font-black uppercase tracking-[0.28em] text-[#f5b971]">{lifeAlignmentHub.eyebrow}</p>
@@ -108,7 +108,7 @@ export function LifeAlignmentHub() {
 
         <div className="border-b border-white/15 py-12 sm:py-16">
           <LifeAlignmentContext priority/>
-        </div>
+        </div></div>
 
         <section aria-labelledby="life-active-title" className="border-b border-white/15 py-20 sm:py-28">
           <div className="grid gap-6 lg:grid-cols-[0.36fr_1fr] lg:gap-12">

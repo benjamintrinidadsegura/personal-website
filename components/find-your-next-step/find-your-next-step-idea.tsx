@@ -19,12 +19,12 @@ export function FindYourNextStepIdea({ journey, locale }: { journey: NextStepJou
     <article
       data-fyns-result-page="idea"
       style={{ "--journey-accent": journey.accent } as CSSProperties}
-      className="section-lines relative overflow-hidden px-5 pb-24 pt-28 sm:px-8 sm:pt-36"
+      className="fyns-journey-page section-lines relative overflow-hidden px-5 pb-24 pt-28 sm:px-8 sm:pt-36"
     >
       <div aria-hidden="true" className="absolute inset-x-0 top-0 h-[72rem] bg-[radial-gradient(circle_at_78%_12%,rgba(119,229,181,0.16),transparent_29rem),radial-gradient(circle_at_12%_44%,rgba(184,165,255,0.07),transparent_26rem)]" />
       <div data-fyns-result-page-content className="relative mx-auto max-w-6xl">
         <FindYourNextStepJourneyBreadcrumb journey={journey} locale={locale} />
-        <header className="grid gap-10 border-b border-white/15 py-16 lg:grid-cols-[1.15fr_0.85fr] lg:items-end lg:py-24">
+        <div className="fyns-journey-opening"><header className="grid gap-10 border-b border-white/15 py-16 lg:grid-cols-[1.15fr_0.85fr] lg:items-end lg:py-24">
           <div>
             <div className="flex flex-wrap items-center gap-4">
               <p className="font-mono text-xs font-black uppercase tracking-[0.28em] text-[var(--journey-accent)]">Find Your Next Step / {shell.path} {journey.number}</p>
@@ -34,7 +34,7 @@ export function FindYourNextStepIdea({ journey, locale }: { journey: NextStepJou
           </div>
           <p className="max-w-2xl border-l border-[var(--journey-accent)] pl-7 text-lg font-bold leading-8 text-slate-200 sm:pl-9 sm:text-xl">{journey.description}</p>
         </header>
-        <div className="py-10 sm:py-14"><ContextScene scene={getLocalizedFynsContextScene("idea", locale)} priority /></div>
+        <div className="py-10 sm:py-14"><ContextScene scene={getLocalizedFynsContextScene("idea", locale)} priority /></div></div>
         <FynsJourneyClient journey="idea" />
         <div className="flex flex-col items-start justify-between gap-6 border-t border-white/15 py-14 sm:flex-row sm:items-center">
           <p className="max-w-xl text-slate-500">{shell.ideaBoundary}</p>

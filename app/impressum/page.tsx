@@ -31,7 +31,7 @@ export default async function ImprintPage() {
   const globalCopy = getGlobalDictionary(locale);
 
   return (
-    <article className="section-lines relative overflow-hidden px-5 pb-24 pt-28 sm:px-8 sm:pt-36">
+    <article className="imprint-document section-lines relative overflow-hidden px-5 pb-24 pt-28 sm:px-8 sm:pt-36">
       <div aria-hidden="true" className="absolute inset-x-0 top-0 h-[42rem] bg-[radial-gradient(circle_at_78%_10%,rgba(53,208,229,0.14),transparent_28rem),radial-gradient(circle_at_12%_42%,rgba(255,122,0,0.08),transparent_22rem)]" />
       <div className="relative mx-auto max-w-4xl">
         <nav aria-label={globalCopy.breadcrumbNavigation} className="font-mono text-xs text-slate-400">

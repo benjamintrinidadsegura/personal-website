@@ -28,7 +28,7 @@ export function BrainManualPage({ locale }: { locale: Locale }) {
           <span aria-hidden="true"> / </span><span aria-current="page" className="text-[#b8a5ff]">{copy.breadcrumb}</span>
         </nav>
 
-        <header className="grid min-h-[76svh] items-center gap-12 border-b border-white/15 py-16 lg:grid-cols-[1fr_.62fr]">
+        <header className="brain-manual-opening grid items-center gap-12 border-b border-white/15 py-16 lg:grid-cols-[1fr_.62fr]">
           <div>
             <p className="font-mono text-xs font-black uppercase tracking-[.28em] text-[#b8a5ff]">{copy.eyebrow}</p>
             <h1 className="mt-7 max-w-4xl text-[clamp(2.8rem,5.2vw,5.15rem)] font-black leading-[.93] tracking-[-.052em] text-white">{copy.title} <span className="text-[#35d0e5]">+</span><br />{copy.subtitle}</h1>
@@ -40,7 +40,7 @@ export function BrainManualPage({ locale }: { locale: Locale }) {
           </div>
         </header>
 
-        <div className="grid gap-14 py-16 lg:grid-cols-[15rem_minmax(0,1fr)]">
+        <div className="brain-manual-reading grid gap-14 py-16 lg:grid-cols-[15rem_minmax(0,1fr)]">
           <aside className="lg:sticky lg:top-28 lg:h-fit">
             <details className="rounded-2xl border border-white/10 bg-[#071824]/85 p-4 lg:hidden">
               <summary className="min-h-11 cursor-pointer font-bold text-white">{copy.jump}</summary>

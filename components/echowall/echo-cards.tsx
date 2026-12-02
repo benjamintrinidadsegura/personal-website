@@ -18,7 +18,7 @@ export function EchoCards({ echoes, locale, interactive = false }: { echoes: Pub
           <time dateTime={echo.publishedAt} className="ml-auto text-sm text-slate-300">{date.format(new Date(echo.publishedAt))}</time>
           {echo.language && <abbr title={localeNames.of(echo.language)}>{echo.language.toUpperCase()}</abbr>}
         </header>
-        <p className="mt-3 whitespace-pre-wrap [overflow-wrap:anywhere]" lang={echo.language}>{echo.message}</p>
+        <blockquote className="echo-message mt-3 whitespace-pre-wrap [overflow-wrap:anywhere]" lang={echo.language}><p>{echo.message}</p></blockquote>
         {echo.reply && <div className="echo-founder-reply mt-3 rounded-lg bg-[#19374a] p-3 [overflow-wrap:anywhere]">
           <h4 className="text-sm font-bold text-[#a2deea]">{communityCopy[locale].founder}</h4>
           <p className="mt-1 whitespace-pre-wrap">{echo.reply}</p>

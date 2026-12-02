@@ -7,8 +7,10 @@ export function ContextualLinks({ destinations, locale }: { destinations: readon
   if (!destinations.length) return null;
   const copy = contextualCopy[locale];
   return (
-    <section id="contextual-continuation" aria-labelledby="contextual-continuation-title" className="border-t border-white/15 py-14 sm:py-20">
+    <section id="contextual-continuation" aria-labelledby="contextual-continuation-title" className="editorial-continuation border-t border-white/15 py-14 sm:py-20">
+      <header>
       <h2 id="contextual-continuation-title" className="max-w-3xl text-2xl font-bold leading-tight tracking-tight text-white sm:text-4xl">{copy.title}</h2>
+      </header>
       <ul className={`mt-8 grid gap-x-10 sm:grid-cols-2 ${destinations.length > 2 ? "lg:grid-cols-3" : ""}`}>
         {destinations.map((destination) => (
           <li key={destination.href} className="min-w-0 border-t border-white/10">

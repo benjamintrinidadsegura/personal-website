@@ -19,7 +19,7 @@ export function FindYourNextStepSelf({ journey, locale }: { journey: NextStepJou
     <article
       data-fyns-result-page="self"
       style={{ "--journey-accent": journey.accent } as CSSProperties}
-      className="section-lines relative overflow-hidden px-5 pb-24 pt-28 sm:px-8 sm:pt-36"
+      className="fyns-journey-page section-lines relative overflow-hidden px-5 pb-24 pt-28 sm:px-8 sm:pt-36"
     >
       <div
         aria-hidden="true"
@@ -29,7 +29,7 @@ export function FindYourNextStepSelf({ journey, locale }: { journey: NextStepJou
       <div data-fyns-result-page-content className="relative mx-auto max-w-6xl">
         <FindYourNextStepJourneyBreadcrumb journey={journey} locale={locale} />
 
-        <header className="grid gap-10 border-b border-white/15 py-16 lg:grid-cols-[1.15fr_0.85fr] lg:items-end lg:py-24">
+        <div className="fyns-journey-opening"><header className="grid gap-10 border-b border-white/15 py-16 lg:grid-cols-[1.15fr_0.85fr] lg:items-end lg:py-24">
           <div>
             <div className="flex flex-wrap items-center gap-4">
               <p className="font-mono text-xs font-black uppercase tracking-[0.28em] text-[var(--journey-accent)]">
@@ -48,7 +48,7 @@ export function FindYourNextStepSelf({ journey, locale }: { journey: NextStepJou
 
         <div className="py-10 sm:py-14">
           <ContextScene scene={getLocalizedFynsContextScene("self", locale)} priority />
-        </div>
+        </div></div>
 
         <FynsJourneyClient journey="self" />
 
