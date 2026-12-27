@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { test } from "node:test";
 
 import { processEchoSubmission } from "../app/echowall/actions";
+import { books } from "../data/books";
 import {
   constantTimeEqual,
   createContextHash,
@@ -418,6 +419,7 @@ test("robots and sitemap fail closed and expose only canonical production routes
       "/",
       "/echowall",
       "/writing",
+      "/books",
       "/newsletter",
       "/privacy",
       "/impressum",
@@ -429,6 +431,7 @@ test("robots and sitemap fail closed and expose only canonical production routes
       "/community",
       "/tools/personal-advantage",
       "/tools/money-profile",
+      ...books.map(({ slug }) => `/books/${slug}`),
       "/life-alignment",
       "/life-alignment/self",
       "/life-alignment/partner",
