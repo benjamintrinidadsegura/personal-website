@@ -1,4 +1,5 @@
 import type { Book } from "@/data/books";
+import { bookAuthor } from "@/data/books";
 import { booksCopy, bookSummary } from "@/data/i18n/books";
 import type { Locale } from "@/lib/i18n/config";
 import { localizeHref } from "@/lib/i18n/routing";
@@ -12,7 +13,7 @@ export function createBookDiscoveryItem(book: Book, locale: Locale): DiscoveryIt
     description: bookSummary(book.slug, locale) ?? c.plannedNote,
     category: `${c.nav} / ${book.category === "human" ? c.human : c.stories}`,
     tags: [c.nav, c.statuses[book.status], book.author],
-    keywords: ["Books", "Bücher", "HUMAN", book.author, ...(book.slug === "human-enter-button" ? ["AI", "KI"] : []), ...(book.status === "published" ? [book.subtitle, book.publication.isbn] : [])],
+    keywords: ["Books", "Bücher", "HUMAN", book.author, bookAuthor.brand, ...(book.slug === "human-enter-button" ? ["AI", "KI"] : []), ...(book.status === "published" ? [book.subtitle, book.publication.isbn] : [])],
     status: book.status === "published" ? "Published" : book.status === "planned" ? "Planned" : book.status === "coming-soon" ? "Coming Soon" : "In Development",
     href: `/books/${book.slug}`,
   };
@@ -25,7 +26,7 @@ export function createBookStructuredData(book: Book, locale: Locale, siteUrl: UR
     "@id": absoluteSiteUrl(`/books/${book.slug}#book`, siteUrl),
     url: absoluteSiteUrl(localizeHref(`/books/${book.slug}`, locale), siteUrl),
     name: book.title, alternateName: `${book.title}: ${book.subtitle}`,
-    author: { "@type": "Person", name: book.author },
+    author: { "@type": "Person", "@id": absoluteSiteUrl(bookAuthor.entityPath, siteUrl), name: book.author },
     image: absoluteSiteUrl(book.cover.src, siteUrl),
     isbn: book.publication.isbn, datePublished: book.publication.date,
     numberOfPages: book.publication.pages, inLanguage: book.publication.language,

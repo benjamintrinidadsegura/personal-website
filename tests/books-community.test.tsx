@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import test from "node:test";
 import { renderToStaticMarkup } from "react-dom/server";
 import * as jsx from "react/jsx-runtime";
+import { Suspense } from "react";
 import { loadSource } from "./helpers/load-source";
 import { PremiumGlyph } from "../components/ui/premium-glyph";
 import { books, publishedBooks, getBook } from "../data/books";
@@ -12,6 +13,7 @@ import { getDiscordInvite, officialDiscordInvite, type VerifiedDiscordInvite } f
 import { siteConfig } from "../data/site";
 import { locales } from "../lib/i18n/config";
 import { createBookStructuredData } from "../lib/books";
+import * as bookMetadata from "../lib/books-metadata";
 import { missingBookResponse } from "../lib/books-routing";
 import { BookDetail, BooksExperience } from "../components/books/books-experience";
 import { CommunityConnect } from "../components/community/community-connect";
@@ -49,11 +51,12 @@ test("only three confirmed publications have ISBNs, original covers, samples and
 test("the route admits exactly the six public catalog slugs and rejects unknown titles", async () => {
   const page = loadSource<typeof import("../app/books/[slug]/page")>("app/books/[slug]/page.tsx", {
     "react/jsx-runtime": jsx,
+    "react": { Suspense },
     "next/navigation": { notFound: () => { throw new Error("NOT_FOUND"); } },
     "@/components/books/books-experience": { BookDetail: () => null },
+    "@/components/books/book-writing-connections": { BookWritingConnections: () => null },
     "@/data/books": { books, getBook },
-    "@/data/i18n/books": { booksCopy },
-    "@/lib/books": { createBookStructuredData },
+    "@/lib/books-metadata": bookMetadata,
     "@/lib/i18n/server": { getLocale: async () => "de" },
     "@/lib/i18n/metadata": { createLocalizedMetadata },
     "@/lib/site-url": { requireSiteUrl: () => new URL("https://btshq.online") },

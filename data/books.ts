@@ -28,7 +28,14 @@ export type PublishedBook = BookBase & {
 export type Book = PublishedBook | (BookBase & { status: Exclude<BookStatus, "published"> });
 
 export const amazonAuthorUrl = "https://www.amazon.de/stores/Benjamin-Trinidad-Segura/author/B0HXB1Q1CJ/allbooks";
-const author = "Benjamin Trinidad Segura";
+export const bookAuthor = {
+  name: "Benjamin Trinidad Segura",
+  brand: "GOATRECRUTAINER",
+  profilePath: "/about",
+  entityPath: "/about#benjamin",
+  brandEntityPath: "/#goatrecrutainer",
+} as const;
+const author = bookAuthor.name;
 const publisher = "BoD – Books on Demand";
 
 export const books: readonly Book[] = [
@@ -61,4 +68,9 @@ export const books: readonly Book[] = [
 export const publishedBooks = books.filter((book): book is PublishedBook => book.status === "published");
 export function getBook(slug: string): Book | undefined {
   return books.find((book) => book.slug === slug);
+}
+
+/** No individual Amazon product/ASIN could be verified. Explicit Founder-approved fallback. */
+export function getAmazonDestination(book: Book): { kind: "author-storefront"; url: string } | null {
+  return book.status === "published" ? { kind: "author-storefront", url: amazonAuthorUrl } : null;
 }
