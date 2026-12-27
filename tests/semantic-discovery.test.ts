@@ -11,8 +11,7 @@ for(const locale of locales)test(`grounded acronyms, entities and separated coun
  const items=localizeDiscoveryItems(discoveryIndex,locale),catalog=publicUniverse(items,locale);
  for(const query of ['KI','ki','AI','ai','KI!']){
   const ranked=discoverItems(items,query),visible=universeMatches(catalog,ranked,query);
-  assert.equal(visible[0]?.item.href,(locale==='de'?'':'/'+locale)+'/about');
-  assert.equal(visible.length,1);assert.equal(visible[0].presentation,'match');
+  assert.deepEqual(new Set(visible.map(m=>m.item.href)),new Set(['/about','/books/human-enter-button'].map(path=>(locale==='de'?'':'/'+locale)+path)));assert.ok(visible.every(m=>m.presentation==='match'));
   assert.ok(ranked.every(m=>m.reasons.some(r=>normalizeSearchText(r.value).split(' ').includes('ai'))));
   assert.equal(ranked.some(m=>m.item.title==='Kiki Radicke'),false);
  }

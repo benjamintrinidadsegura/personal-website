@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import nextConfig from "../next.config";
 import * as spotlights from "../data/spotlights";
+import * as books from "../data/books";
 import * as nextStep from "../data/find-your-next-step";
 import * as lifeAlignment from "../data/life-alignment";
 import * as modules from "../data/life-alignment-modules";
@@ -27,6 +28,7 @@ function sitemapHarness(read: (...args: unknown[]) => Promise<PublishedWritingRe
   const calls: unknown[][] = [];
   const sitemap = loadSource<typeof Sitemap>("app/sitemap.ts", {
     "@/data/spotlights": spotlights, "@/data/find-your-next-step": nextStep, "@/data/life-alignment": lifeAlignment,
+    "@/data/books": books,
     "@/data/life-alignment-modules": modules, "@/data/projects": projects,
     "@/lib/i18n/routing": routing, "@/lib/i18n/config": config,
     "@/lib/search-discovery": { ...searchDiscovery, getCanonicalProductionUrl: () => canonical ? new URL("https://btshq.online") : null },
@@ -58,7 +60,7 @@ test("sitemap generation distinguishes successful empty and unavailable reads wi
     }
     const entries = await fixture.sitemap.default();
     assert.deepEqual(entries, fixture.sitemap.createSitemap([]));
-    assert.equal(entries.length, 280);
+    assert.equal(entries.length, 329);
     assert.equal(entries.some(({ url }) => new URL(url).pathname.includes("/writing/published-fixture")), false);
     assert.equal(fixture.records[0].state, status === "data" ? "success" : "unavailable");
     assert.equal(fixture.records[0].accepted_count, 0);
@@ -131,7 +133,7 @@ test("missing production canonical origin still fails closed without generated U
   assert.deepEqual(fixture.records, []);
 });
 
-test("the 17-article language distribution preserves Writing coverage across 394 URLs and removes withdrawn or stale translations", async () => {
+test("the 17-article language distribution preserves Writing coverage across 443 URLs and removes withdrawn or stale translations", async () => {
   const rows = Array.from({ length: 17 }, (_, index) => ({
     ...row, id: `published-${index}`, slug: `published-${index}`,
     translations: config.locales.filter(locale => locale !== "de").slice(0, index < 14 ? 6 : index === 14 ? 3 : 5).map(locale => ({
@@ -144,7 +146,7 @@ test("the 17-article language distribution preserves Writing coverage across 394
   let current: PublishedWritingReadResult = { status: "data", data: summaries };
   const fixture = sitemapHarness(async () => current);
   const entries = await fixture.sitemap.default();
-  assert.equal(entries.length, 394);
+  assert.equal(entries.length, 443);
   assert.equal(entries.filter(({ url }) => /\/writing\/published-\d+$/u.test(url)).length, 114);
   assert.equal(new Set(entries.map(({ url }) => url)).size, entries.length);
   assert.ok(entries.every(({ url }) => url.startsWith("https://btshq.online/")));

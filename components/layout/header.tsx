@@ -6,6 +6,8 @@ import { AccountMenu } from "@/components/account/account-menu";
 import { DiscoveryEngine } from "@/components/discovery/discovery-engine";
 import { LanguageSwitcher } from "@/components/i18n/language-switcher";
 import { premiumNav } from "@/data/i18n/premium";
+import { booksCopy } from "@/data/i18n/books";
+import { communityConnectCopy } from "@/data/i18n/community-connect";
 import { useLocale, useLocalizedHref } from "@/components/i18n/locale-context";
 import { communityCopy, connectionMapLabel } from "@/data/i18n/community";
 import { getGlobalDictionary } from "@/data/i18n/global";
@@ -32,9 +34,11 @@ export function Header({ accountState }: { accountState: AccountState }) {
     { id: "home", label: premiumNav[locale].discover, href: localizedHref("/#home") },
     { id: "people", label: copy.nav.people, href: localizedHref("/people") },
     { id: "writing", label: copy.nav.writing, href: localizedHref("/writing") },
+    { id: "books", label: booksCopy[locale].nav, href: localizedHref("/books") },
     {
       id: "community", label: communityCopy[locale].community, href: localizedHref("/community"),
       children: [
+        { id: "community-connect", label: communityConnectCopy[locale].eyebrow, href: localizedHref("/community#connect") },
         { id: "connection-map", label: connectionMapLabel[locale], href: localizedHref("/world") },
         { id: "echo-wall", label: "EchoWall", href: localizedHref("/echowall") },
         { id: "global-reach", label: communityCopy[locale].reach, href: localizedHref("/community") },
@@ -75,7 +79,7 @@ export function Header({ accountState }: { accountState: AccountState }) {
     { id: "nerd-corner", label: copy.nav.nerdCorner, href: localizedHref("/about/nerd-corner") },
     { id: "feedback", label: copy.nav.feedback, href: localizedHref("/#feedback") },
   ];
-  const primaryOrder = ["home", "projects", "tools", "people", "writing", "community", "about", "nerd-corner"];
+  const primaryOrder = ["home", "projects", "tools", "people", "writing", "books", "community", "about", "nerd-corner"];
   const orderedNavigation = [...navigation].sort((a, b) =>
     (primaryOrder.includes(a.id) ? primaryOrder.indexOf(a.id) : 99) -
     (primaryOrder.includes(b.id) ? primaryOrder.indexOf(b.id) : 99));

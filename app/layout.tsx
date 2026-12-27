@@ -30,6 +30,7 @@ import { getGlobalDictionary } from "@/data/i18n/global";
 import { getSiteVerificationMetadata } from "@/lib/search-discovery";
 import { absoluteSiteUrl, isCanonicalIndexingEnvironment, requireSiteUrl } from "@/lib/site-url";
 import "./globals.css";
+import "./books-community.css";
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();

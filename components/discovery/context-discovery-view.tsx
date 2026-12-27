@@ -18,6 +18,18 @@ interface StatusStyles {
 }
 
 const statusStyles: Record<DiscoveryStatus, StatusStyles> = {
+  Published: {
+    badge: "border-emerald-300/30 text-emerald-200",
+    topMatch: "border-emerald-300/25 bg-emerald-300/[0.025]",
+    card: "border-emerald-300/20 bg-emerald-300/[0.025]",
+    interactive: "hover:border-emerald-300/45 focus-visible:outline-emerald-300/70",
+  },
+  Planned: {
+    badge: "border-[#f2a477]/40 text-[#f2c5a9]",
+    topMatch: "border-[#f2a477]/25 bg-[#f2a477]/[0.025]",
+    card: "border-[#f2a477]/20 bg-[#f2a477]/[0.025]",
+    interactive: "hover:border-[#f2a477]/45 focus-visible:outline-[#f2a477]",
+  },
   Live: {
     badge: "border-emerald-300/30 text-emerald-200",
     topMatch: "border-emerald-300/25 bg-[linear-gradient(135deg,rgba(110,231,183,0.09),rgba(255,255,255,0.025)_55%,rgba(53,208,229,0.04))]",

@@ -1,4 +1,7 @@
 import { publishedSpotlights, spotlightConfig } from "@/data/spotlights";
+import { books } from "@/data/books";
+import { booksCopy } from "@/data/i18n/books";
+import { createBookDiscoveryItem } from "@/lib/books";
 import { discoveryDimensionsByItemId } from "@/data/discovery-curation";
 import { createAdditionalLifeAlignmentDiscoveryItems } from "@/data/i18n/discovery-life-alignment";
 import { findYourNextStep, nextStepJourneys } from "@/data/find-your-next-step";
@@ -213,6 +216,7 @@ const toolItems: DiscoveryItem[] = [
 ];
 
 const pageItems: DiscoveryItem[] = [
+  { id: "page-books", group: "Pages", title: booksCopy.de.nav, description: booksCopy.de.description, category: booksCopy.de.nav, tags: ["Books", "HUMAN", "Romane"], keywords: ["Bücher", "Libros", "Kitaplar", "Książki", "Βιβλία", "Книги", "Benjamin Trinidad Segura"], status: "Live", href: "/books" },
   { id: "page-home", group: "Pages", title: "Digital HQ", description: "Das zentrale Zuhause von Benjamin Trinidad Segura.", category: "Page", tags: ["Home", "btshq.online"], keywords: ["Startseite", "Übersicht"], status: "Live", href: "/#home" },
   { id: "page-projects", group: "Pages", title: "Currently Building", description: "Alle Projekte und Ideen des wachsenden Ökosystems.", category: "Page", tags: ["Projects", "Portfolio"], keywords: ["Building", "Projekte"], status: "Live", href: "/#building" },
   { id: "page-writing", group: "Pages", title: "Writing", description: "Field Notes über Arbeit, Identität, Mut und Entwicklung.", category: "Page", tags: ["Insights", "Artikel"], keywords: ["Texte", "Magazin"], status: "Live", href: "/writing" },
@@ -230,6 +234,7 @@ const pageItems: DiscoveryItem[] = [
 ];
 
 const baseDiscoveryIndex: DiscoveryItem[] = [
+  ...books.map((book) => createBookDiscoveryItem(book, "de")),
   ...projectItems,
   ...pulseItems,
   ...interviewItems,

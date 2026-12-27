@@ -10,6 +10,8 @@ import { localizeHref } from "../lib/i18n/routing";
 import { getGlobalDictionary } from "../data/i18n/global";
 import { communityCopy, connectionMapLabel } from "../data/i18n/community";
 import { premiumNav } from "../data/i18n/premium";
+import { booksCopy } from "../data/i18n/books";
+import { communityConnectCopy } from "../data/i18n/community-connect";
 import { getMoneyProfileUiCopy } from "../data/money-profile-locales";
 
 for (const locale of locales) {
@@ -23,17 +25,21 @@ for (const locale of locales) {
       "@/components/i18n/language-switcher": { LanguageSwitcher: () => jsx.jsx("select", {"aria-label": "Language"}) },
       "@/components/i18n/locale-context": { useLocale: () => locale, useLocalizedHref: () => (href: string) => localizeHref(href, locale) },
       "@/data/i18n/premium": { premiumNav },
+      "@/data/i18n/books": { booksCopy },
+      "@/data/i18n/community-connect": { communityConnectCopy },
       "@/data/i18n/community": { communityCopy, connectionMapLabel },
       "@/data/i18n/global": { getGlobalDictionary },
       "@/data/money-profile-locales": { getMoneyProfileUiCopy },
       "@/lib/scroll-lock": { acquireScrollLock: () => () => {} },
     });
     const html = renderToStaticMarkup(<Header accountState={{} as never}/>);
-    assert.deepEqual([...html.matchAll(/data-nav-item="([^"]+)"/g)].slice(0,8).map(m => m[1]), ["home","projects","tools","people","writing","community","about","nerd-corner"]);
+    assert.deepEqual([...html.matchAll(/data-nav-item="([^"]+)"/g)].slice(0,9).map(m => m[1]), ["home","projects","tools","people","writing","books","community","about","nerd-corner"]);
+    assert.ok(html.includes(`href="${localizeHref("/books", locale)}"`));
+    assert.ok(html.includes(booksCopy[locale].nav));
     for (const prefix of ["desktop", "mobile"]) {
       const menu = html.match(new RegExp(`<ul id="${prefix}-community-menu"[^>]*>([\\s\\S]*?)</ul>`));
       assert.ok(menu);
-      assert.deepEqual([...menu[1].matchAll(/href="([^"]+)"/g)].map(m => m[1]), ["/world", "/echowall", "/community"].map(href => localizeHref(href, locale)));
+      assert.deepEqual([...menu[1].matchAll(/href="([^"]+)"/g)].map(m => m[1]), ["/community#connect", "/world", "/echowall", "/community"].map(href => localizeHref(href, locale)));
       assert.match(html, new RegExp(`aria-expanded="false" aria-controls="${prefix}-community-menu"`));
     }
     const copy = getGlobalDictionary(locale);

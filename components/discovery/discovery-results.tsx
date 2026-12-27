@@ -10,6 +10,8 @@ import type { DiscoveryGroup, DiscoveryMatch, DiscoveryStatus } from "@/types/di
 
 const statusClasses: Record<DiscoveryStatus, string> = {
   Live: "border-emerald-300/30 text-emerald-200",
+  Published: "border-emerald-300/30 text-emerald-200",
+  Planned: "border-[#f2a477]/40 text-[#f2c5a9]",
   Beta: "border-[#35d0e5]/40 text-[#73e3f1]",
   "In Development": "border-[#ff9a3d]/40 text-[#ffb36d]",
   "Coming Soon": "border-white/15 text-slate-400",

@@ -1,4 +1,8 @@
 import { getLocalizedProjects } from "@/data/i18n/projects";
+import { booksCopy } from "@/data/i18n/books";
+import { books } from "@/data/books";
+import { createBookDiscoveryItem } from "@/lib/books";
+import { communityConnectCopy } from "@/data/i18n/community-connect";
 import { getLocalizedPublishedSpotlights } from "@/data/i18n/people";
 import { getHqPulseCopy } from "@/data/i18n/hq-pulse";
 import { communityProductAliases } from "./community-search";
@@ -42,7 +46,7 @@ type DiscoveryUiCopy = {
   noCuratedHelp: string;
   moreCount: (count: number) => string;
   groups: Record<DiscoveryGroup, string>;
-  statuses: Record<DiscoveryStatus, string>;
+  statuses: Record<Exclude<DiscoveryStatus, "Published" | "Planned">, string>;
   reasons: Record<DiscoveryReasonLabel, string>;
 };
 
@@ -250,7 +254,7 @@ const interviewKeyword: Record<Locale, string> = {
 export function getDiscoveryUiCopy(locale: Locale) {
   const copy = ui[locale], labels = adaptiveHomeCopy[locale];
   const presentationLabels = {match: labels.results, suggestion: labels.suggestions, related: labels.related};
-  return {...copy, presentationLabels, resultSummary(matches: readonly import("@/types/discovery").DiscoveryMatch[]) {
+  return {...copy, statuses: { ...copy.statuses, Published: booksCopy[locale].statuses.published, Planned: booksCopy[locale].statuses.planned }, presentationLabels, resultSummary(matches: readonly import("@/types/discovery").DiscoveryMatch[]) {
     return (["match", "suggestion", "related"] as const).flatMap(kind => {
       const count = matches.filter(match => (match.presentation ?? "match") === kind).length;
       return count ? [kind === "match" ? copy.count(count) : `${presentationLabels[kind]} · ${count}`] : [];
@@ -259,19 +263,25 @@ export function getDiscoveryUiCopy(locale: Locale) {
 }
 
 export function localizeDiscoveryItems(items: readonly DiscoveryItem[], locale: Locale): DiscoveryItem[] {
+  const bookItems = new Map(books.map((book) => { const item = createBookDiscoveryItem(book, locale); return [item.id, item]; }));
   const modules = new Map(createAdditionalLifeAlignmentDiscoveryItems(locale).map(({ id, title, description, tags, keywords }) => [id, { title, description, tags, keywords }]));
   const people = new Map(getLocalizedPublishedSpotlights(locale).map((spotlight) => [spotlight.id, spotlight]));
   const peopleBySlug = new Map(getLocalizedPublishedSpotlights(locale).map((spotlight) => [spotlight.slug, spotlight]));
   const localizedProjectCopy = projectCopyById(locale);
   return items.map((item) => {
     let localized: DiscoveryItem = { ...item, ...(modules.get(item.id) ?? staticCopyByLocale[locale][item.id] ?? localizedProjectCopy.get(item.id)) };
+    if (bookItems.has(item.id)) localized = { ...localized, ...bookItems.get(item.id) };
+    if (item.id === "page-books") {
+      const copy = booksCopy[locale];
+      localized = { ...localized, title: copy.nav, description: copy.description, category: copy.nav, tags: [copy.nav, copy.human, copy.stories] };
+    }
     if (item.id === "page-nerd-corner") {
       const nerdCopy = getNerdCornerCopy(locale);
       localized = { ...localized, description: nerdCopy.description, category: nerdCopy.eyebrow, tags: ["Nerd Corner", nerdCopy.music, nerdCopy.books], keywords: [nerdCopy.currentlyInto, nerdCopy.favorites, nerdCopy.currentlyReading, nerdCopy.currentlyPlaying, "Streamory"] };
     }
     if (item.id === "page-community") {
       const copy = communityCopy[locale];
-      localized = { ...localized, title: copy.community, description: copy.intro, tags: [copy.voices, copy.relationships] };
+      localized = { ...localized, title: copy.community, description: communityConnectCopy[locale].body, tags: [copy.voices, copy.relationships], keywords: [...localized.keywords, "Discord", communityConnectCopy[locale].contact] };
     }
     if (item.id === "page-global-reach") {
       const copy = reachCopy[locale];

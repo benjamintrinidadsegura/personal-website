@@ -8,6 +8,7 @@ export const publicStaticRoutes = [
   "/",
   "/echowall",
   "/writing",
+  "/books",
   "/newsletter",
   "/privacy",
   "/impressum",

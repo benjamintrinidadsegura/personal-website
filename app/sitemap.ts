@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { books } from "@/data/books";
 
 import { publishedSpotlights } from "@/data/spotlights";
 import { findYourNextStep, nextStepJourneys } from "@/data/find-your-next-step";
@@ -20,6 +21,7 @@ export function createSitemap(publishedWriting: PublicWritingSummary[]): Metadat
 
   const localizedRoutes = [...new Set([
     ...publicStaticRoutes,
+    ...books.map(({ slug }) => `/books/${slug}`),
     lifeAlignment.href,
     ...availableLifeAlignmentModules.map(({ href }) => href),
     findYourNextStep.href,

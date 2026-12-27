@@ -1,6 +1,7 @@
 import { getDiscoveryUiCopy } from "@/data/i18n/discovery";
 import { locales } from "@/lib/i18n/config";
 import { publishedSpotlights } from "@/data/spotlights";
+import { getBook } from "@/data/books";
 import { normalizeDiscoveryText } from "@/lib/discovery";
 import { localizeHref, stripLocalePrefix } from "@/lib/i18n/routing";
 import type { Locale } from "@/lib/i18n/config";
@@ -15,10 +16,14 @@ export function universeItem(item:DiscoveryItem, locale:Locale): UniverseItem | 
   if (!item.href || /[?%\\\s]/u.test(item.href)) return null;
   const path = stripLocalePrefix(item.href.split("#")[0]);
   // Explicit public navigation families, never authentication, invitation or session paths.
-  if (!/^\/(?:$|writing(?:\/[a-z0-9]+(?:-[a-z0-9]+)*)?$|projects\/[a-z0-9-]+$|people(?:\/[a-z0-9-]+)?$|world$|community$|echowall$|about(?:\/(?:nerd-corner|how-my-brain-works))?$|find-your-next-step(?:\/(?:self|career|problem|idea))?$|life-alignment(?:\/(?:self|partner|life-vision|family|friendship|career|team|founder))?$|tools\/(?:personal-advantage|money-profile)$)/u.test(path)) return null;
+  if (!/^\/(?:$|books(?:\/[a-z0-9-]+)?$|writing(?:\/[a-z0-9]+(?:-[a-z0-9]+)*)?$|projects\/[a-z0-9-]+$|people(?:\/[a-z0-9-]+)?$|world$|community$|echowall$|about(?:\/(?:nerd-corner|how-my-brain-works))?$|find-your-next-step(?:\/(?:self|career|problem|idea))?$|life-alignment(?:\/(?:self|partner|life-vision|family|friendship|career|team|founder))?$|tools\/(?:personal-advantage|money-profile)$)/u.test(path)) return null;
+  // Only the explicit public book registry can admit a book, including a planned title page.
+  const bookSlug = path.match(/^\/books\/([a-z0-9-]+)$/u)?.[1];
+  const book = bookSlug ? getBook(bookSlug) : undefined;
+  if (bookSlug && (!book || item.id !== `book-${book.slug}`)) return null;
   // A public project description may exist before its product launches.
   // This exception never applies to unpublished articles or unavailable tools.
-  if (item.status !== "Live" && item.status !== "Beta" && !path.startsWith("/projects/")) return null;
+  if (item.status !== "Live" && item.status !== "Beta" && !path.startsWith("/projects/") && !book) return null;
   if (path.startsWith("/writing/") && item.status !== "Live") return null;
   const profileSlug=path.match(/^\/people\/([a-z0-9-]+)$/u)?.[1];
   const person=profileSlug?publishedSpotlights.find(person=>person.slug===profileSlug):undefined;

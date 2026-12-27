@@ -17,6 +17,13 @@ const knownStaticRoutes = new Set([
   "/",
   "/echowall",
   "/writing",
+  "/books",
+  "/books/human-context",
+  "/books/human-enter-button",
+  "/books/human-contrast",
+  "/books/human-balance",
+  "/books/human-purpose",
+  "/books/die-punkte-dazwischen",
   "/tools/personal-advantage",
   "/tools/money-profile",
   "/life-alignment",
@@ -66,7 +73,7 @@ test("discovery index has unique, valid records", () => {
     assert.ok(item.description);
     assert.ok(item.category);
     assert.ok(["Projects", "Insights", "Tools", "People", "Pages"].includes(item.group));
-    assert.ok(["Live", "Beta", "In Development", "Coming Soon"].includes(item.status));
+    assert.ok(["Live", "Beta", "In Development", "Coming Soon", "Published", "Planned"].includes(item.status));
     assert.equal(item.href?.startsWith("/admin") ?? false, false);
   }
 });

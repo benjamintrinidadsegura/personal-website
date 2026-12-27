@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { CommunityNav } from "./community-nav";
+import { CommunityConnect } from "./community-connect";
 import { ReachDashboard } from "./reach-dashboard";
 import { EchoCards } from "@/components/echowall/echo-cards";
 import { communityCopy } from "@/data/i18n/community";
@@ -30,6 +31,7 @@ export function CommunityOverview({ locale, feed, dataset, demo = false, partici
         <p className="mt-2 text-base text-slate-300">{copy.intro}</p>
       </header>
       <CommunityNav locale={locale} current="/community" />
+      <div id="connect" className="scroll-mt-24"><CommunityConnect locale={locale} /></div>
       <div className="community-atlas-chapter"><ReachDashboard locale={locale} shapes={getReachShapes(Object.values(dataset).some((period) => period.status === "available"))} dataset={dataset} embedded demo={demo}>
         <section className="my-5 border-t border-[#355568] pt-5" aria-labelledby="community-voices">
           <h2 id="community-voices" className="mb-3 text-2xl font-bold">{copy.voices}</h2>

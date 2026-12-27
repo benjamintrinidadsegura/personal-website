@@ -1,6 +1,6 @@
 export type DiscoveryGroup = "Projects" | "Insights" | "Tools" | "People" | "Pages";
 
-export type DiscoveryStatus = "Live" | "Beta" | "In Development" | "Coming Soon";
+export type DiscoveryStatus = "Live" | "Beta" | "In Development" | "Coming Soon" | "Published" | "Planned";
 
 /**
  * Public intent/goals/problems/useCases metadata is searched; habitats and

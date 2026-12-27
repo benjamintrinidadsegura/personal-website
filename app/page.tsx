@@ -1,5 +1,7 @@
 import "@/app/community.css";
 import { CommunityNav } from "@/components/community/community-nav";
+import { CommunityConnect } from "@/components/community/community-connect";
+import { BooksDiscovery } from "@/components/books/books-experience";
 import { Suspense } from "react";
 import { AdaptiveUniverse } from "@/components/home/universe/adaptive-universe";
 import { DailyWelcome } from "@/components/home/daily-welcome";
@@ -48,7 +50,7 @@ export default async function Home() {
     <HomeViews bootstrap={<script dangerouslySetInnerHTML={{ __html: homeViewBootstrap }} />}
       discover={<><PremiumDiscover /><PremiumEditorial locale={locale} writingFeature={
         <Suspense fallback={<DiscoverWritingFeature locale={locale} />}><PublishedFeature read={writingRead} locale={locale} /></Suspense>
-      } /><details id="premium-universe" className="premium-universe"><summary>{premiumCopy[locale].universe}<span aria-hidden="true"> ↗</span></summary><AdaptiveUniverse headingLevel={2}/></details><div className="mx-auto max-w-5xl px-5 py-10"><CommunityNav locale={locale} /></div></>}
+      } /><div className="books-home-row"><BooksDiscovery locale={locale} /><CommunityConnect locale={locale} compact /></div><details id="premium-universe" className="premium-universe"><summary>{premiumCopy[locale].universe}<span aria-hidden="true"> ↗</span></summary><AdaptiveUniverse headingLevel={2}/></details><div className="mx-auto max-w-5xl px-5 py-10"><CommunityNav locale={locale} /></div></>}
       explore={<>
       <Hero anchorId="explore-home" />
       <HomeQuote dateKey={dateKey} />
@@ -56,6 +58,7 @@ export default async function Home() {
       <CurrentlyBuilding />
       <Suspense fallback={<section id="writing" aria-busy="true" className="px-5 py-20 sm:px-8"><p className="text-slate-300">{writingRecoveryCopy[locale].loadingTitle}</p></section>}><PublishedSection read={writingRead} /></Suspense>
       <Interviews />
+      <div className="books-home-row"><BooksDiscovery locale={locale} /><CommunityConnect locale={locale} compact /></div>
       <div className="mx-auto max-w-5xl px-5"><CommunityNav locale={locale} /></div>
       <EchoWallPreview />
       <About />
