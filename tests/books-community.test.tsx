@@ -12,6 +12,7 @@ import { getDiscordInvite, officialDiscordInvite, type VerifiedDiscordInvite } f
 import { siteConfig } from "../data/site";
 import { locales } from "../lib/i18n/config";
 import { createBookStructuredData } from "../lib/books";
+import { missingBookResponse } from "../lib/books-routing";
 import { BookDetail, BooksExperience } from "../components/books/books-experience";
 import { CommunityConnect } from "../components/community/community-connect";
 import { discoveryIndex } from "../data/discovery-index";
@@ -45,7 +46,37 @@ test("only three confirmed publications have ISBNs, original covers, samples and
   assert.equal(getBook("../human-context"), undefined);
 });
 
+test("the route admits exactly the six public catalog slugs and rejects unknown titles", async () => {
+  const page = loadSource<typeof import("../app/books/[slug]/page")>("app/books/[slug]/page.tsx", {
+    "react/jsx-runtime": jsx,
+    "next/navigation": { notFound: () => { throw new Error("NOT_FOUND"); } },
+    "@/components/books/books-experience": { BookDetail: () => null },
+    "@/data/books": { books, getBook },
+    "@/data/i18n/books": { booksCopy },
+    "@/lib/books": { createBookStructuredData },
+    "@/lib/i18n/server": { getLocale: async () => "de" },
+    "@/lib/i18n/metadata": { createLocalizedMetadata },
+    "@/lib/site-url": { requireSiteUrl: () => new URL("https://btshq.online") },
+  });
+  assert.equal(page.dynamicParams, false);
+  assert.deepEqual(page.generateStaticParams(), books.map(({ slug }) => ({ slug })));
+  await assert.rejects(page.default({ params: Promise.resolve({ slug: "private-manuscript" }) }), /NOT_FOUND/);
+  await assert.rejects(page.generateMetadata({ params: Promise.resolve({ slug: "private-manuscript" }) }), /NOT_FOUND/);
+});
+
 for (const locale of locales) {
+  test(`${locale}: unknown book response is an uncached real 404 with a localized catalog return`, async () => {
+    const response = missingBookResponse("/books/not-registered", locale);
+    assert.ok(response);
+    assert.equal(response.status, 404);
+    assert.equal(response.headers.get("Content-Language"), locale);
+    assert.equal(response.headers.get("X-Robots-Tag"), "noindex, nofollow");
+    assert.match(response.headers.get("Cache-Control")!, /no-store/);
+    const html = await response.text();
+    assert.ok(html.includes(`href="${localizeHref("/books", locale)}"`));
+    assert.ok(!html.includes("not-registered"));
+    for (const path of ["/books", ...books.map(b => `/books/${b.slug}`), "/writing/not-registered", "/account/login", "/admin", "/life-alignment/invite/private"]) assert.equal(missingBookResponse(path, locale), null);
+  });
   test(`${locale}: catalog separates categories and planned work, preserving actual titles`, () => {
     const c = booksCopy[locale];
     const html = renderToStaticMarkup(<BooksExperience locale={locale} />);

@@ -1,4 +1,5 @@
 import { canOpenCommunityReview } from "@/lib/community/review-boundary";
+import { missingBookResponse } from "@/lib/books-routing";
 import { createServerClient, type CookieOptions } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
@@ -59,6 +60,11 @@ export async function proxy(request: NextRequest) {
     const response = NextResponse.redirect(destination, 308);
     response.headers.set("Content-Language", defaultLocale);
     return response;
+  }
+
+  if (request.method === "GET" || request.method === "HEAD") {
+    const missingBook = missingBookResponse(securityPathname, localeRouting.locale);
+    if (missingBook) return missingBook;
   }
 
   if (request.method === "GET" && request.headers.get("rsc") === "1" && needsAnalyticsDocumentNavigation(
